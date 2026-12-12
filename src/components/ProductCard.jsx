@@ -103,7 +103,7 @@ export default function ProductCard({
       <div className="mt-3 flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-h-5 min-w-0 items-center gap-2">
           {product.swatches?.length > 1 && (
-            <div className="flex shrink-0 items-center gap-1.5" role="group" aria-label={t.modal?.selectVariant || "Variant"}>
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.modal?.selectVariant || "Variant"}>
               {product.swatches.map((hex, idx) => (
                 <button
                   key={hex + idx}

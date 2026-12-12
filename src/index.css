@@ -339,8 +339,10 @@ h1[class*="text-[2.5rem]"] {
   box-shadow: inset 0 0 0 1px #0000002e;
   transition: box-shadow 0.15s ease;
 }
-button.swatch { position: relative; }
-button.swatch::after { content: ""; position: absolute; inset: -3px; } /* bigger hit area without overlapping the neighbouring swatch (gap is 6px) */
+button.swatch { width: 1.5rem; height: 1.5rem; }
+@media (pointer: coarse) {
+  button.swatch { width: 2rem; height: 2rem; }
+}
 .swatch--on { box-shadow: inset 0 0 0 1px #0000002e, 0 0 0 2px var(--bg-page), 0 0 0 3px var(--ink-main); }
 
 .variant-pill {

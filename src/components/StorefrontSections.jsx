@@ -104,7 +104,7 @@ export function GalleryMosaic({ t, lang, tiles, products, onQuickView }) {
               className="gallery-mosaic__tile group"
               aria-label={label}
             >
-              <img src={tile.image} alt={label} loading="lazy" decoding="async" width="600" height="600" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]" />
+              <img src={tile.image} alt="" loading="lazy" decoding="async" width="600" height="600" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]" />
               {product && <span className="gallery-mosaic__caption">{label}</span>}
             </button>
           );
