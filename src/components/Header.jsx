@@ -321,11 +321,11 @@ export default function Header({
             <BrandCrest />
           </div>
           <div className="flex flex-col items-center sm:items-start">
-            <span className="brand-mark text-base sm:text-lg lg:text-xl text-[var(--ink-main)] group-hover:text-[var(--accent-gold)] transition">
-              {t.brandEn}
+            <span className="text-lg font-bold sm:text-xl text-[var(--ink-main)] group-hover:text-[var(--accent-gold)] transition">
+              {lang === "fa" ? t.brandMain : t.brandEn}
             </span>
             <span className="font-editorial italic text-xs lg:text-[13px] text-[var(--accent-pine)] tracking-wide">
-              La Boutique Papeterie
+              {lang === "fa" ? "Image Boutique" : "La Boutique Papeterie"}
             </span>
           </div>
         </button>

@@ -7,6 +7,7 @@ import {
   Heart,
   SlidersHorizontal,
   ShoppingBag,
+  Printer,
 } from "lucide-react";
 import { CATEGORIES } from "../data/catalog";
 import { formatPrice, formatNumber } from "../utils/pricing";
@@ -224,88 +225,43 @@ export default function BoutiqueStorefront({
 
   return (
     <main className="paper-grain animate-page-in">
-      {/* 1. Compact Full-Bleed Editorial Storefront Hero */}
-      <section className="paper-studio-hero border-b border-[var(--border-subtle)] bg-[var(--bg-soft)]">
-        <div className="paper-studio-shell grid items-stretch md:grid-cols-12">
-          {/* Editorial Copy Pane */}
-          <div className="paper-studio-copy min-w-0 flex flex-col justify-center gap-5 px-4 py-6 sm:px-6 md:col-span-6 lg:col-span-7 md:py-7 lg:py-8">
-            <div className="space-y-2.5">
-              <p className="eyebrow text-[var(--accent-gold)]">
-                {activeSlide.eyebrow}
+      <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 sm:pt-8">
+        <div className="print-cover">
+          <div className="cover-copy">
+            <div aria-live="polite">
+              <p className="flex items-center gap-3 text-sm font-bold text-[#ffda80]">
+                <span className="h-px w-9 bg-current" />{activeSlide.eyebrow}
               </p>
-
-              {/* size and leading come from .paper-studio-copy h1 */}
-              <h1 className="font-editorial font-bold text-[var(--ink-main)]">
-                {activeSlide.title}
-              </h1>
-
-              <p className="max-w-lg text-sm lg:text-base leading-relaxed text-[var(--ink-sub)]">
-                {activeSlide.desc}
-              </p>
+              <h1>{activeSlide.title}</h1>
+              <p className="max-w-md text-sm leading-8 text-[#dfede8] lg:text-base">{activeSlide.desc}</p>
             </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href="#/shop"
-                  onClick={() => onSelectCategory(slideCategory)}
-                  className="inline-flex items-center gap-2 rounded-[3px] bg-[var(--accent-crimson)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-                >
-                  <span>{activeSlide.ctaPrimary}</span>
-                  <ArrowForward className="h-4 w-4" aria-hidden="true" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => document.getElementById("favorites")?.scrollIntoView({ behavior: "smooth" })}
-                  className="text-sm font-semibold text-[var(--ink-main)] underline underline-offset-4 transition hover:text-[var(--accent-gold)] py-1.5"
-                >
-                  {t.nav.newArrivals}
-                </button>
-              </div>
-
-              {/* Manual only: no autoplay, the customer decides when the picture changes */}
-              {slides.length > 1 && (
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSlideIdx(
-                          (prev) => (prev - 1 + slides.length) % slides.length
-                        )
-                      }
-                      aria-label={isRtl ? "تصویر قبلی" : "Previous slide"}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-main)] transition hover:border-[var(--accent-gold)]"
-                    >
-                      <PrevIcon className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSlideIdx((prev) => (prev + 1) % slides.length)
-                      }
-                      aria-label={isRtl ? "تصویر بعدی" : "Next slide"}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-main)] transition hover:border-[var(--accent-gold)]"
-                    >
-                      <NextIcon className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-              )}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={onEnterServices} className="inline-flex items-center gap-2 rounded-full bg-[#ffda80] px-5 py-3 text-sm font-bold text-[#102f2c] hover:bg-[#ffe5a8]">
+                <Printer size={18} aria-hidden="true" />
+                {isRtl ? "سفارش چاپ" : "Start a print order"}
+              </button>
+              <a href="#/shop" onClick={() => onSelectCategory(slideCategory)}
+                className="inline-flex items-center gap-2 rounded-full border border-white/50 px-4 py-3 text-sm font-semibold hover:bg-white/10">
+                {activeSlide.ctaPrimary}<ArrowForward size={16} aria-hidden="true" />
+              </a>
             </div>
           </div>
-
-          {/* Full-Bleed Hero Photograph */}
-          <div className="paper-studio-photo relative aspect-[16/10] sm:aspect-[16/9] md:aspect-auto md:h-full md:col-span-6 lg:col-span-5 overflow-hidden bg-[var(--bg-muted)]">
-            <img
-              key={activeSlide.image}
-              src={activeSlide.image}
-              alt={activeSlide.title}
-              width="1376"
-              height="768"
-              fetchPriority="high"
-              decoding="sync"
-              className="h-full w-full object-cover object-center"
-            />
+          <div className="cover-photo">
+            <img key={activeSlide.image} src={activeSlide.image} alt={activeSlide.title}
+              fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+            {slides.length > 1 && (
+              <div className="absolute bottom-4 end-4 flex items-center gap-2 rounded-full bg-[#102f2c]/90 p-1 text-sm text-white">
+                <button type="button" onClick={() => setSlideIdx((safeSlideIdx + slides.length - 1) % slides.length)}
+                  aria-label={isRtl ? "تصویر قبلی" : "Previous slide"} className="rounded-full p-2.5 hover:bg-white/20">
+                  <PrevIcon size={18} />
+                </button>
+                <span dir="ltr">{formatNumber(safeSlideIdx + 1, lang)} / {formatNumber(slides.length, lang)}</span>
+                <button type="button" onClick={() => setSlideIdx((safeSlideIdx + 1) % slides.length)}
+                  aria-label={isRtl ? "تصویر بعدی" : "Next slide"} className="rounded-full p-2.5 hover:bg-white/20">
+                  <NextIcon size={18} />
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>

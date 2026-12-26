@@ -11,7 +11,7 @@
       collections: "محصولات فروشگاه",
       newArrivals: "محبوب‌ترین‌ها",
       story: "درباره بوتیک",
-      servicesPortal: "بخش خدماتی",
+      servicesPortal: "چاپ و صحافی",
     },
     searchPlaceholder: "جستجو در محصولات بوتیک (مثلاً: فلورانس، خودکار، پلنر...)",
     searchTags: ["فلورانس", "خودنویس", "بولت‌ژورنال", "واشی‌تیپ", "باکس هدیه"],
@@ -49,10 +49,10 @@
     },
     heroSlides: [
       {
-        eyebrow: "کلکسیون پاییز",
-        title: "هنرِ نوشتن و نظم روزانه با کاغذهای اصیل اروپا",
-        desc: "ویترین منتخب دفترهای بولت‌ژورنال، کاغذهای تزیینی فلورانس، نوشت‌افزار سوئیسی و بسته‌بندی‌های دست‌ساز بوتیک.",
-        ctaPrimary: "مشاهده محصولات فروشگاه",
+        eyebrow: "دفتر فنی ایمیج بوتیک",
+        title: "چاپ کتاب، جزوه و پایان‌نامه",
+        desc: "تعداد صفحه‌ها، نوع کاغذ و صحافی را انتخاب کنید و هزینهٔ چاپ را همان لحظه ببینید.",
+        ctaPrimary: "فروشگاه",
         badge: "کلکسیون ۱۴۰۵",
         image: "./images/hero-boutique.jpg",
         category: "all",
@@ -115,7 +115,7 @@
       title: "از میز کار بوتیک و کلکسیون‌های جدید",
       hint: "برای مشاهده محصول روی هر تصویر کلیک کنید",
     },
-    categoriesTitle: "کلکسیون‌های فروشگاه",
+    categoriesTitle: "خرید بر اساس دسته‌بندی",
     categoriesSubtitle: "هر بخش با وسواس یک گالری کاغذ و نوشت‌افزار چیده شده است",
     newArrivals: {
       title: "تازه رسیده‌ها",
@@ -175,10 +175,10 @@
     gatewayTitle: "نیاز به چاپ اختصاصی، صحافی پایان‌نامه یا بسته‌بندی برند دارید؟",
     gatewayDesc:
       "برای چاپ دیجیتال رنگی و سیاه‌وسفید، پلات معماری، صحافی جلد سخت، تولید استیکر اختصاصی و محاسبه آنلاین تعرفه وارد آتلیه خدمات چاپ شوید.",
-    gatewayButton: "ورود به بخش خدماتی و محاسبه‌گر تعرفه",
-    servicesHeroTitle: "آتلیه خدمات تخصصی چاپ، صحافی و بسته‌بندی سفارشی",
+    gatewayButton: "محاسبه هزینه چاپ",
+    servicesHeroTitle: "چاپ و صحافی سفارشی",
     servicesHeroDesc:
-      "تعرفه شفاف و پلکانی، کاغذهای استاندارد و فانتزی بوتیک، برآورد آنی قیمت و ثبت سفارش در همان سبد خرید فروشگاه.",
+      "مشخصات چاپ را انتخاب کنید. با هر تغییر، قیمت و پیش‌نمایش سفارش به‌روز می‌شود.",
     backToStorefront: "بازگشت به ویترین فروشگاهی",
     trustBar: [
       { title: "آماده‌سازی از ۴ ساعت", sub: "پیک اختصاصی و تحویل حضوری" },
@@ -186,7 +186,7 @@
       { title: "تخفیف پلکانی تا ۳۰٪", sub: "محاسبه خودکار در تیراژ بالا" },
       { title: "تضمین کیفیت و کاغذ", sub: "کنترل رنگ قبل از چاپ نهایی" },
     ],
-    calcTitle: "پیکربندی و محاسبه فوری هزینه چاپ",
+    calcTitle: "محاسبه هزینه چاپ",
     calcLabels: {
       printType: "نوع چاپ",
       size: "ابعاد برگه",
@@ -239,19 +239,19 @@
     },
     orderSummary: {
       title: "پیش‌فاکتور زنده سفارش چاپ",
-      impressions: "مجموع ایمپرشن (صفحه × نسخه)",
-      sheets: "تعداد شیت مصرفی",
+      impressions: "تعداد کل صفحات چاپی",
+      sheets: "تعداد برگ مصرفی",
       perCopy: "قیمت تمام‌شده هر نسخه",
       discount: "تخفیف پلکانی تیراژ",
       turnaround: "زمان آماده‌سازی تخمینی",
       approxPrefix: "حدود",
       hours: "ساعت کاری",
-      total: "مبلغ کل قابل پرداخت",
+      total: "هزینه کل چاپ",
       addJobBtn: "افزودن سفارش چاپ به سبد خرید",
       jobAddedToast: "سفارش چاپ با مشخصات فنی به سبد خرید اضافه شد.",
       nextTierHint: "برای دریافت تخفیف بیشتر، صفحه یا نسخه اضافه کنید:",
     },
-    servicesSectionTitle: "سرویس‌های اصلی بخش خدماتی",
+    servicesSectionTitle: "سرویس‌های اصلی چاپ و صحافی",
     startingFrom: "شروع از",
     priceTableTitle: "جدول تعرفه پلکانی چاپ A4 (تومان)",
     priceTableCols: {
@@ -269,7 +269,7 @@
       { value: "۱۰ عدد", label: "حداقل تیراژ طلاکوب و باکس بوتیک" },
       { value: "۴ ساعت", label: "آماده‌سازی چاپ دیجیتال تا ۶۰۰ صفحه چاپی" },
     ],
-    faqTitle: "پرسش‌های متداول فروشگاه و بخش خدماتی",
+    faqTitle: "پرسش‌های متداول",
     newsletterTitle: "عضویت در خبرنامه کاغذ و کلکسیون‌های محدود",
     newsletterDesc:
       "از رسیدن محموله‌های جدید کاغذ فلورانس، ست‌های محدود و تخفیف‌های فصلی چاپ باخبر شوید.",
@@ -280,13 +280,13 @@
       "ایمیج بوتیک (La Boutique Papeterie): ویترین تخصصی نوشت‌افزار هنری و کاغذهای فاخر به همراه آتلیه خدمات چاپ، صحافی و بسته‌بندی اختصاصی.",
     footerCols: {
       boutique: "بخش فروشگاهی",
-      services: "بخش خدماتی",
+      services: "چاپ و صحافی",
       contact: "ارتباط مستقیم",
     },
     bagDrawer: {
       title: "سبد سفارش یکپارچه",
       empty: "سبد سفارش شما هنوز خالی است.",
-      exploreBoutique: "مشاهده محصولات فروشگاه",
+      exploreBoutique: "فروشگاه",
       exploreServices: "محاسبه سفارش چاپ",
       printSpecTag: "سفارش خدمات چاپ",
       productTag: "محصول فروشگاه",
@@ -317,7 +317,7 @@
         "تحویل حضوری در بوتیک",
       ],
       notesLabel: "توضیحات تکمیلی (اختیاری)",
-      confirmOrder: "ثبت سفارش و ارسال برای بوتیک",
+      confirmOrder: "آماده‌سازی سفارش برای ارسال",
       orderConfirmedTitle: "سفارش شما آماده ارسال است",
       orderConfirmedDesc:
         "پرداخت آنلاین هنوز فعال نیست. سفارش روی همین دستگاه ذخیره شد؛ برای ثبت نهایی، خلاصه آن را با یکی از دکمه‌های زیر برای بوتیک بفرستید تا برای پرداخت و ارسال با شما هماهنگ شود.",
@@ -386,10 +386,10 @@
     },
     heroSlides: [
       {
-        eyebrow: "Autumn edit",
-        title: "Creative Stationery & Authentic European Papers",
-        desc: "Hand-curated bullet journals, Florentine decorative papers, Swiss precision pens, and artisan gift wrapping ready to ship.",
-        ctaPrimary: "Shop Boutique Collection",
+        eyebrow: "Image Boutique Print Studio",
+        title: "Books, handouts & thesis printing",
+        desc: "Choose your page count, paper and binding for an instant print estimate.",
+        ctaPrimary: "Shop stationery",
         badge: "Autumn Collection",
         image: "./images/hero-boutique.jpg",
         category: "all",
@@ -655,7 +655,7 @@
         "In-Boutique Pickup",
       ],
       notesLabel: "Special Notes (Optional)",
-      confirmOrder: "Place order & send to the boutique",
+      confirmOrder: "Prepare order for sending",
       orderConfirmedTitle: "Your order is ready to send",
       orderConfirmedDesc:
         "Online payment isn't available yet. Your order is saved on this device — to place it, send the summary to the boutique with one of the buttons below and we'll arrange payment and delivery with you.",

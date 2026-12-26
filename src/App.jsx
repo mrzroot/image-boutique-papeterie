@@ -111,7 +111,7 @@ export default function App() {
     if (view !== "product") {
       document.title =
         lang === "fa"
-          ? "ایمیج بوتیک | Image Boutique · La Boutique Papeterie"
+          ? "ایمیج بوتیک | چاپ کتاب، جزوه و پایان‌نامه"
           : "Image Boutique | La Boutique Papeterie · Fine Stationery & Print Atelier";
     }
     // keep an existing ?lang= in step, otherwise a refresh after toggling would switch back
@@ -556,7 +556,7 @@ export default function App() {
           }`}
         >
           <Printer className="h-4 w-4" aria-hidden="true" />
-          <span>{lang === "fa" ? "بخش خدماتی" : "Services"}</span>
+          <span>{t.nav.servicesPortal}</span>
         </button>
 
         <button

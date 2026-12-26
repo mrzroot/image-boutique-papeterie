@@ -165,65 +165,18 @@ export default function ServicesPortal({
 
   return (
     <main className="paper-grain animate-page-in">
-      {/* Top Return Breadcrumb Strip */}
-      <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-soft)]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <button
-            type="button"
-            onClick={onBackToStore}
-            className="inline-flex items-center gap-2 rounded-[3px] bg-[var(--bg-surface)] px-4 py-2 text-xs font-bold text-[var(--accent-pine)] border border-[var(--border-strong)] transition hover:bg-[#2a6b53] hover:text-white"
-          >
-            <BackArrow className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{t.backToStorefront}</span>
-          </button>
-          <span className="text-xs font-semibold text-[var(--ink-sub)]">
-            {isRtl ? "ایمیج بوتیک · آتلیه چاپ و صحافی" : "Image Boutique · Print & bindery atelier"}
-          </span>
-        </div>
-      </div>
-
-      {/* Atelier Hero */}
-      <section className="mx-auto max-w-7xl px-4 pt-6 pb-8 sm:px-6">
-        <div className="overflow-hidden rounded-[4px] border border-[#C8A258]/40 bg-[#123126] text-[#FAF6EE]">
-          <div className="grid items-stretch md:grid-cols-12">
-            <div className="space-y-4 p-7 sm:p-9 md:col-span-7">
-              <h1
-                className={`text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug text-white ${
-                  isRtl ? "" : "font-editorial"
-                }`}
-              >
-                {t.servicesHeroTitle}
-              </h1>
-              <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[#CFD8D2]">
-                {t.servicesHeroDesc}
-              </p>
-            </div>
-            <div className="aspect-[16/10] md:aspect-auto md:h-full md:col-span-5 overflow-hidden">
-              <img
-                src="./images/atelier-services.jpg"
-                alt={t.servicesHeroTitle}
-                width="800"
-                height="600"
-                fetchPriority="high"
-                decoding="sync"
-                className="h-full w-full object-cover"
-              />
-            </div>
+      <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6">
+        <div className="flex items-center justify-between overflow-hidden rounded-3xl bg-[#103e38] text-white">
+          <div className="p-6 sm:px-10">
+            <button type="button" onClick={onBackToStore}
+              className="mb-3 inline-flex items-center gap-2 text-sm text-[#ffda80] hover:underline">
+              <BackArrow size={16} aria-hidden="true" />{t.backToStorefront}
+            </button>
+            <h1 className="text-2xl font-bold sm:text-3xl">{t.servicesHeroTitle}</h1>
+            <p className="mt-2 max-w-xl text-sm leading-7 text-[#dfede8]">{t.servicesHeroDesc}</p>
           </div>
-        </div>
-
-        {/* Hairline 4-Column Atelier Specifications Strip */}
-        <div className="mt-5 grid divide-y divide-[var(--border-subtle)] rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] sm:grid-cols-2 lg:grid-cols-4 lg:divide-y-0 lg:divide-x rtl:lg:divide-x-reverse">
-          {t.trustBar.map((item, idx) => (
-            <div key={idx} className="flex items-start gap-3 px-4 py-4">
-              <div>
-                <h2 className="text-xs font-bold text-[var(--ink-main)]">
-                  {item.title}
-                </h2>
-                <p className="mt-0.5 text-xs text-[var(--ink-sub)]">{item.sub}</p>
-              </div>
-            </div>
-          ))}
+          <img src="./images/atelier-services.jpg" alt=""
+            className="hidden w-2/5 self-stretch rounded-ss-[8rem] object-cover md:block md:h-52" />
         </div>
       </section>
 
@@ -240,7 +193,7 @@ export default function ServicesPortal({
 
         <div className="grid gap-5 md:grid-cols-12 items-start">
           {/* Configurator Form */}
-          <div className="min-w-0 space-y-4 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 md:col-span-7 lg:col-span-8">
+          <div className="min-w-0 space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 md:col-span-7 lg:col-span-8">
             {/* Print Type */}
             <div>
               <span className="mb-2 block text-xs font-bold text-[var(--ink-main)]">
@@ -654,6 +607,22 @@ export default function ServicesPortal({
         </div>
       </section>
 
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        {/* Hairline 4-Column Atelier Specifications Strip */}
+        <div className="mt-5 grid divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] sm:grid-cols-2 lg:grid-cols-4 lg:divide-y-0 lg:divide-x rtl:lg:divide-x-reverse">
+          {t.trustBar.map((item, idx) => (
+            <div key={idx} className="flex items-start gap-3 px-4 py-4">
+              <div>
+                <h2 className="text-xs font-bold text-[var(--ink-main)]">
+                  {item.title}
+                </h2>
+                <p className="mt-0.5 text-xs text-[var(--ink-sub)]">{item.sub}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* 6 Numbered Services Catalog (Semantic Buttons) */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="mb-6">
@@ -671,7 +640,7 @@ export default function ServicesPortal({
               <div key={srv.id}>
                 <Card
                   {...(hasPreset ? { type: "button", onClick: () => applyServicePreset(srv.id) } : {})}
-                  className={`group flex h-full w-full flex-col justify-between rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-start transition-colors ${
+                  className={`group flex h-full w-full flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-start transition-colors ${
                     hasPreset ? "hover:border-[var(--accent-gold)]" : ""
                   }`}
                 >
@@ -700,7 +669,7 @@ export default function ServicesPortal({
 
       {/* Tiered Pricing & Atelier Specifications */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-10">
-        <div className="overflow-hidden rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
+        <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
           <h3 className="mb-5 text-xl font-bold text-[var(--ink-main)]">
             {t.priceTableTitle}
           </h3>
@@ -791,7 +760,7 @@ export default function ServicesPortal({
             return (
               <div
                 key={idx}
-                className="overflow-hidden rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+                className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
               >
                 <button
                   type="button"

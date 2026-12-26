@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CATEGORIES } from "../data/catalog";
 import { formatNumber, formatPrice } from "../utils/pricing";
@@ -16,51 +15,28 @@ export function SectionHead({ title, subtitle, action = null }) {
   );
 }
 
-/** Editorial category index: names as large type, one preview image that follows focus/hover. */
 export function CategoryIndex({ t, lang, counts, onSelectCategory }) {
-  const cats = CATEGORIES.filter((c) => c.id !== "all");
-  const [active, setActive] = useState(cats[0]?.id);
-  const activeCat = cats.find((c) => c.id === active) || cats[0];
-  const Arrow = lang === "fa" ? ArrowLeft : ArrowRight;
-
   return (
-    <section id="categories" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-      <SectionHead title={t.categoriesTitle} subtitle={t.categoriesSubtitle} />
-      <div className="mt-8 grid gap-8 md:grid-cols-12 md:items-center">
-        <ol className="md:col-span-7 border-t border-[var(--border-subtle)]">
-          {cats.map((cat) => (
-            <li key={cat.id}>
-              <a
-                href="#/shop"
-                onClick={() => onSelectCategory(cat.id)}
-                onMouseEnter={() => setActive(cat.id)}
-                onFocus={() => setActive(cat.id)}
-                className={`category-row group ${active === cat.id ? "is-active" : ""}`}
-              >
-                <img src={cat.image} alt="" aria-hidden="true" loading="lazy" decoding="async" width="56" height="56" className="category-row__thumb md:hidden" />                <span className="category-row__name">{t.categoryNames[cat.id]}</span>
-                <span className="tabular-nums ms-auto shrink-0 whitespace-nowrap text-xs text-[var(--ink-sub)]">
-                  {formatNumber(counts(cat.id), lang)} {lang === "fa" ? "محصول" : "items"}
+    <section id="categories" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <SectionHead title={t.categoriesTitle} />
+      <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        {CATEGORIES.filter(cat => cat.id !== "all").map(cat => (
+          <li key={cat.id}>
+            <a href="#/shop" onClick={() => onSelectCategory(cat.id)} className="group block">
+              <div className="overflow-hidden rounded-2xl">
+                <img src={cat.image} alt="" width="400" height="400"
+                  className="aspect-[6/5] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              </div>
+              <div className="mt-3 flex items-center justify-between gap-1 text-sm font-bold">
+                {t.categoryNames[cat.id]}
+                <span className="rounded-full bg-[var(--bg-soft)] px-2 text-xs text-[var(--ink-sub)]">
+                  {formatNumber(counts(cat.id), lang)}<span className="sr-only">{lang === "fa" ? " محصول" : " items"}</span>
                 </span>
-                <Arrow className="category-row__arrow h-4 w-4" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ol>
-        <div className="hidden md:block md:col-span-5">
-          <div className="mx-auto aspect-[4/5] max-w-[360px] overflow-hidden rounded-[3px] bg-[var(--bg-soft)]">
-            <img
-              key={activeCat.image}
-              src={activeCat.image}
-              alt={t.categoryNames[activeCat.id]}
-              loading="lazy"
-              decoding="async"
-              width="600"
-              height="750"
-              className="animate-page-in h-full w-full object-cover"
-            />
-          </div>
-        </div>
-      </div>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
