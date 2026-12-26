@@ -26,12 +26,15 @@ const illustrations = {
 export function CategoryIndex({ t, onSelectCategory }) {
   return (
     <nav id="categories" aria-label={t.categoriesTitle}>
-      {CATEGORIES.filter(cat => cat.id !== "all").map(cat => (
-        <a key={cat.id} href="#/shop" onClick={() => onSelectCategory(cat.id)}>
+      {CATEGORIES.filter(cat => cat.id !== "all").map((cat, i) => (
+        <a key={cat.id} style={{ "--n": i }} href="#/shop" onClick={() => onSelectCategory(cat.id)}>
+          <img src={cat.image} alt="" loading="lazy" width="400" height="400" />
+          <span>
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
             <path d={illustrations[cat.id]} />
           </svg>
           {t.categoryNames[cat.id]}
+          </span>
         </a>
       ))}
     </nav>

@@ -672,3 +672,9 @@ export const SOCIAL_GALLERY = [
   { id: "gal-5", image: "./images/cat-gift-packaging.jpg", productId: "pk-wax-box" },
   { id: "gal-6", image: "./images/cat-printmaking.jpg", productId: "pm-linocut-kit" },
 ];
+
+export const chapters = [
+  { image: "folio", category: "notebooks", color: "#090f0a", en: ["A fresh page", "Linen journals and undated planners", "Shop notebooks"], fa: ["صفحهٔ اول", "دفترهای جلدکتان و پلنرهای بی‌تاریخ", "دفتر و پلنر"] },
+  { image: "nib", category: "pens", color: "#040913", en: ["Ink in motion", "Brass fountain pens and everyday ballpoints", "Shop pens"], fa: ["رد جوهر", "خودنویس‌های برنجی و خودکارهای شش‌ضلعی", "قلم و نوشت‌افزار"] },
+  { image: "ribbon", category: "packaging", color: "#200405", en: ["The final fold", "Gift boxes, paper bags and sealing wax", "Shop wrapping"], fa: ["گره آخر", "جعبهٔ هدیه، ساک کاغذی و مهر و موم", "بسته‌بندی هدیه"] },
+];

@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#153e35"><ellipse cx="24" cy="12.5" rx="5.2" ry="11.4" transform="rotate(0 24 24)"/><ellipse cx="24" cy="12.5" rx="5.2" ry="11.4" transform="rotate(45 24 24)"/><ellipse cx="24" cy="12.5" rx="5.2" ry="11.4" transform="rotate(90 24 24)"/><ellipse cx="24" cy="12.5" rx="5.2" ry="11.4" transform="rotate(135 24 24)"/><ellipse cx="24" cy="12.5" rx="5.2" ry="11.4" transform="rotate(180 24 24)"/><ellipse cx="24" cy="12.5" rx="5.2" ry="11.4" transform="rotate(225 24 24)"/><ellipse cx="24" cy="12.5" rx="5.2" ry="11.4" transform="rotate(270 24 24)"/><ellipse cx="24" cy="12.5" rx="5.2" ry="11.4" transform="rotate(315 24 24)"/><circle cx="24" cy="24" r="4" fill="#bd8e41"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56">
+  <path fill="#18392e" d="M24 1C20 10 11 19 5 24l9 21h20l9-21C36 18 29 10 24 1Z"/>
+  <g fill="none" stroke="#d6af66" stroke-width="2">
+    <path d="M24 3v21M10 24l7 17h14l7-17M15 23l5 12h8l5-12"/>
+    <circle cx="24" cy="27" r="3"/>
+  </g>
+  <path stroke="#a07a3d" stroke-width="3" d="M12 48h24m-21 5h18"/>
+</svg>

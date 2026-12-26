@@ -1,3 +1,4 @@
+import Showcase from "./Showcase";
 import { matchesProduct } from "../utils/productSearch.js";
 import { useState } from "react";
 import {
@@ -379,21 +380,7 @@ export default function BoutiqueStorefront({
 
   return (
     <main className="paper-grain animate-page-in">
-      <section className="studio-hero">
-        <img src="./images/hoopoe.webp" width="1536" height="1024" alt="" fetchPriority="high" />
-        <div className="studio-copy">
-          <h1>{isRtl ? <>کاغذ <em>و</em> قلم</> : <>Paper <em>&amp;</em> ink</>}</h1>
-          <p className="studio-info">{isRtl ? "دفتر، نوشت‌افزار و هدایای کاغذی" : "Journals, stationery and gifts"}</p>
-          <div className="studio-links">
-            <a className="shop-primary" href="#/shop" onClick={() => onSelectCategory("all")}>
-              {isRtl ? "دیدن همهٔ محصولات" : "Shop all"}<ArrowForward size={18} />
-            </a>
-            <button type="button" onClick={() => document.getElementById("gift-card")?.scrollIntoView()}>
-              {isRtl ? "کارت هدیه" : "Gift cards"}
-            </button>
-          </div>
-        </div>
-      </section>
+      <Showcase lang={lang} onSelectCategory={onSelectCategory} />
 
       {/* 2. Category index */}
       <CategoryIndex t={t} onSelectCategory={onSelectCategory} />

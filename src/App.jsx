@@ -653,7 +653,7 @@ export default function App() {
       <div
         role="status"
         aria-live="polite"
-        className={toastMsg ? "fixed bottom-18 left-1/2 z-50 -translate-x-1/2 rounded-[4px] bg-[#14201A] px-5 py-2.5 text-sm font-semibold text-white shadow-xl border border-[#C8A258]/45 md:bottom-6" : "sr-only"}
+        className={toastMsg ? "bag-toast fixed bottom-18 left-1/2 z-50 -translate-x-1/2 rounded-[4px] bg-[#14201A] px-5 py-2.5 text-sm font-semibold text-white shadow-xl border border-[#C8A258]/45 md:bottom-6" : "sr-only"}
       >
         {toastMsg}
       </div>

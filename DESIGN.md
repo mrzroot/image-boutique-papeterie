@@ -1,6 +1,6 @@
 # DESIGN.md — Image Boutique | La Boutique Papeterie
 
-The bilingual home page leads to stationery. The gold navigation button switches between the store and the print studio. Only the studio shows quotes and rates. Both sections share a bag. Pair the hoopoe print with live display type on warm paper. Use the illustrated category links for navigation and reserve product photographs for shopping. The black navigation and four-column footer frame the catalogue. Keep the CMS slideshow below the product rails and the material sampler and interactive desk in the shop.
+The bilingual home page leads to stationery. The gold navigation button switches between the store and the print studio. Only the studio shows quotes and rates. Both sections share a bag. Use the folio, nib and ribbon still lifes for the three shop collections and the bindery scene for services. Keep campaign artwork separate from product photographs. Stop automatic playback on manual navigation and start paused for reduced motion. The black navigation and four-column footer frame the catalogue. Keep the CMS slideshow below the product rails and the material sampler and interactive desk in the shop.
 
 ## Palette and type
 

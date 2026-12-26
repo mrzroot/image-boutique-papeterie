@@ -192,7 +192,7 @@ export default function ServicesPortal({
               </button>
             </div>
           </div>
-          <img src="./images/studio.webp" alt="" width="1536" height="1024"
+          <img src="./images/bindery.webp" alt="" width="1536" height="1024"
             className="w-full h-40 md:h-full max-h-[365px] object-cover" />
         </div>
       </section>
@@ -265,7 +265,7 @@ export default function ServicesPortal({
                       type="button"
                       aria-label={`${isRtl ? "کاهش" : "Decrease"}: ${label}`}
                       onClick={() => setCount(field, max, config[field] - 1)}
-                      className="inline-flex shrink-0 h-9 w-9 items-center justify-center rounded-[2px] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[#234ab4] hover:text-white"
+                      className="inline-flex shrink-0 h-9 w-9 items-center justify-center rounded-[2px] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[#663c27] hover:text-white"
                     >
                       <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -289,7 +289,7 @@ export default function ServicesPortal({
                       type="button"
                       aria-label={`${isRtl ? "افزایش" : "Increase"}: ${label}`}
                       onClick={() => setCount(field, max, config[field] + 1)}
-                      className="inline-flex shrink-0 h-9 w-9 items-center justify-center rounded-[2px] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[#234ab4] hover:text-white"
+                      className="inline-flex shrink-0 h-9 w-9 items-center justify-center rounded-[2px] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[#663c27] hover:text-white"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -526,9 +526,9 @@ export default function ServicesPortal({
           </div>
 
           {/* Sticky Dark Order Summary + Live Bindery 3D Preview */}
-          <aside tabIndex={-1} id="summary" className="min-w-0 rounded-2xl bg-[#152441] p-4 sm:p-5 text-white md:col-span-5 lg:col-span-4 md:sticky md:top-[148px] md:max-h-[calc(100dvh-164px)] md:overflow-y-auto space-y-4">
+          <aside tabIndex={-1} id="summary" className="min-w-0 rounded-2xl bg-[#241a15] p-4 sm:p-5 text-white md:col-span-5 lg:col-span-4 md:sticky md:top-[148px] md:max-h-[calc(100dvh-164px)] md:overflow-y-auto space-y-4">
             <h2 className="text-lg font-bold text-white">{t.orderSummary.title}</h2>
-            <p className="text-sm leading-6 text-[#e3eafa]">
+            <p className="text-sm leading-6 text-[#f7eddb]">
               {t.printTypeNames[config.printType]} · {config.size} · {t.sideNames[config.sides]} · {t.bindingNames[config.binding]}
             </p>
 
@@ -544,7 +544,7 @@ export default function ServicesPortal({
             <button
               type="button"
               onClick={handleAddToBag}
-              className="w-full rounded-xl bg-[#234ab4] px-4 py-3 text-xs sm:text-sm font-bold text-white transition hover:opacity-90"
+              className="w-full rounded-xl bg-[#663c27] px-4 py-3 text-xs sm:text-sm font-bold text-white transition hover:opacity-90"
             >
               {t.orderSummary.addJobBtn}
             </button>
@@ -744,7 +744,7 @@ export default function ServicesPortal({
         </div>
 
         {/* Corporate & Atelier Specs Band */}
-        <div className="rounded-2xl bg-[#152441] p-7 sm:p-10 text-[#FAF6EE]">
+        <div className="rounded-2xl bg-[#241a15] p-7 sm:p-10 text-[#FAF6EE]">
           <div className="grid gap-8 lg:grid-cols-12 items-center">
             <div className="space-y-3 lg:col-span-6">
               <h3 className="text-2xl font-bold text-white">

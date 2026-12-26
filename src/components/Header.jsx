@@ -101,7 +101,7 @@ export default function Header({
 
   return (
     <header
-      className="sticky top-0 z-40 backdrop-blur-md transition-colors"
+      className="atelier-header sticky top-0 z-40 backdrop-blur-md transition-colors"
       style={{ backgroundColor: "var(--header-bg)" }}
     >
       {/* Boutique masthead */}
@@ -189,7 +189,7 @@ export default function Header({
         <button type="button" onClick={() => onNavigate(printing ? "services" : "store")} className="studio-brand">
           <img src="./mark.svg" alt="" width="42" height="42" />
           <span>{lang === "fa" ? t.brandMain : "Image Boutique"}
-            <small lang="en" dir="ltr">{printing ? "PRINT STUDIO" : "LA BOUTIQUE PAPETERIE"}</small>
+            <small lang="en" dir="ltr">{printing ? "PRINT STUDIO" : "PAPETERIE"}</small>
           </span>
         </button>
 
@@ -244,7 +244,7 @@ export default function Header({
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             <span className="hidden lg:inline">{t.bag}</span>
             {cartCount > 0 && (
-              <span className="tabular-nums inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent-crimson)] px-1.5 text-xs font-bold text-white font-latin-ui">
+              <span key={cartCount} className="cart-count tabular-nums inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent-crimson)] px-1.5 text-xs font-bold text-white font-latin-ui">
                 {formatNumber(cartCount, lang)}
               </span>
             )}
