@@ -135,7 +135,7 @@ export default function BoutiqueExtras({
         <div>
           <div className="grid items-center gap-10 border-y border-[var(--border-subtle)] py-12 lg:grid-cols-12">
             <div className="gift-stage lg:col-span-5" style={{
-              backgroundImage: "linear-gradient(#130a0470,#130a0490),url(./images/ribbon.webp)",
+              backgroundImage: "linear-gradient(#130a0470,#130a0490),url(./images/gift-card.webp)",
               "--paper": finish.bg, "--letter": finish.text, "--foil": finish.border, "--accent": finish.accent,
             }}>
               <button type="button" id="gift-preview" className="gift-turn" onClick={() => setShowNote(!showNote)}

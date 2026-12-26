@@ -574,7 +574,7 @@ html[dir="ltr"] :is(main,footer) :is(h1,h2,h3) { font-family:Inter,sans-serif; }
 .preset-options button:hover { border-color:var(--accent-pine); }
 .preset-options button[aria-pressed="true"] { border-color:var(--accent-pine); box-shadow:inset 0 0 0 1px var(--accent-pine); color:var(--accent-pine); }
 .preset-options svg { margin-inline-start:auto; margin-inline-end:.4rem; }
-.preset-image { width:3.8rem; aspect-ratio:1; border-radius:.5rem; background-size:201% 201%; }
+.preset-image { width:3.8rem; aspect-ratio:1; border-radius:.5rem; object-fit:cover; }
 @media(max-width:1023px) {
   .preset-options { gap:.6rem; grid-template-columns:repeat(2,1fr); }
   .preset-image { width:2.8rem; }

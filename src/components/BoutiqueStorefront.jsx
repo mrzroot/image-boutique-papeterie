@@ -268,7 +268,7 @@ export default function BoutiqueStorefront({
               <div className="grid items-center gap-6 md:grid-cols-12">
                 <div className="relative overflow-hidden rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-soft)] md:col-span-7 lg:col-span-8">
                   <img
-                    src="./images/hero-boutique.jpg"
+                    src="./images/desk.webp"
                     alt={t.lookbook.title}
                     loading="lazy"
                     decoding="async"
@@ -452,7 +452,7 @@ export default function BoutiqueStorefront({
             <div className="md:col-span-5">
               <div className="overflow-hidden">
                 <img
-                  src="./images/cat-decorative-paper.jpg"
+                  src="./images/boutique.webp"
                   alt={activeStory.title}
                   loading="lazy"
                   decoding="async"

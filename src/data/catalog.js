@@ -14,7 +14,7 @@
 ];
 
 export const STUDIO_IMAGE_PRESETS = [
-  "./images/hero-boutique.jpg",
+  "./images/desk.webp",
   "./images/cat-notebooks.jpg",
   "./images/var-nb-sand.jpg",
   "./images/var-nb-bordeaux.jpg",
@@ -42,17 +42,17 @@ export const STUDIO_IMAGE_PRESETS = [
   "./images/var-linocut-crimson.jpg",
   "./images/prod-cotton-pad.jpg",
   "./images/var-cotton-pad-warm.jpg",
-  "./images/atelier-services.jpg",
+  "./images/press.webp",
 ];
 
 export const CATEGORIES = [
-  { id: "all", image: "./images/hero-boutique.jpg" },
-  { id: "notebooks", image: "./images/cat-notebooks.jpg" },
+  { id: "all", image: "./images/desk.webp" },
+  { id: "notebooks", image: "./images/collection-notebooks.webp" },
   { id: "papers", image: "./images/cat-decorative-paper.jpg" },
-  { id: "pens", image: "./images/cat-pens.jpg" },
+  { id: "pens", image: "./images/collection-pens.webp" },
   { id: "stickers", image: "./images/cat-stickers-washi.jpg" },
-  { id: "packaging", image: "./images/cat-gift-packaging.jpg" },
-  { id: "printmaking", image: "./images/cat-printmaking.jpg" },
+  { id: "packaging", image: "./images/collection-packaging.webp" },
+  { id: "printmaking", image: "./images/collection-printmaking.webp" },
 ];
 
 export const PRODUCTS = [
@@ -614,7 +614,7 @@ export const BUNDLES = [
     originalPrice: 5480000,
     price: 4650000,
     savePercent: 15,
-    image: "./images/hero-boutique.jpg",
+    image: "./images/set-letters.webp",
     fa: {
       title: "ست هدیه میز خلاقیت فلورانس",
       items: "دفتر کتان ورسا + کاغذ فلورانس ۵ برگ + خودنویس برنجی آتلیه",
@@ -632,7 +632,7 @@ export const BUNDLES = [
     originalPrice: 1805000,
     price: 1530000,
     savePercent: 15,
-    image: "./images/cat-stickers-washi.jpg",
+    image: "./images/set-planner.webp",
     fa: {
       title: "پک برنامه‌ریزی و بولت‌ژورنال پاریس",
       items: "پلنر ۶ ماهه طلاکوب + ۶ برگه استیکر بوتانیکال + سه‌گانه واشی‌تیپ",
@@ -650,7 +650,7 @@ export const BUNDLES = [
     originalPrice: 3740000,
     price: 3180000,
     savePercent: 15,
-    image: "./images/cat-gift-packaging.jpg",
+    image: "./images/set-seal.webp",
     fa: {
       title: "باکس هدیه مدیران «ژنو» با مهر موم",
       items: "خودکار سوئیسی ژنو ۸۴۹ + هاردباکس کتان و ست مهر موم لاکی",
@@ -665,11 +665,11 @@ export const BUNDLES = [
 ];
 
 export const SOCIAL_GALLERY = [
-  { id: "gal-1", image: "./images/hero-boutique.jpg", productId: "nb-linen-forest" },
+  { id: "gal-1", image: "./images/journal.webp", productId: "nb-linen-forest" },
   { id: "gal-2", image: "./images/cat-decorative-paper.jpg", productId: "pp-florentine-pack" },
   { id: "gal-3", image: "./images/cat-pens.jpg", productId: "pn-swiss-hex" },
   { id: "gal-4", image: "./images/cat-stickers-washi.jpg", productId: "st-botanical-pack" },
-  { id: "gal-5", image: "./images/cat-gift-packaging.jpg", productId: "pk-wax-box" },
+  { id: "gal-5", image: "./images/wax.webp", productId: "pk-wax-box" },
   { id: "gal-6", image: "./images/cat-printmaking.jpg", productId: "pm-linocut-kit" },
 ];
 

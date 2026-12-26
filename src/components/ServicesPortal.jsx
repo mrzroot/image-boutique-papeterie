@@ -77,7 +77,7 @@ export default function ServicesPortal({
 
 
   const quote = calculatePrintQuote(config, pricingOverrides);
-  const activePreset = printChoices.find(({ id }) =>
+  const activePreset = Object.keys(SERVICE_PRESETS).find(id =>
     Object.entries(SERVICE_PRESETS[id]).every(([key, value]) => config[key] === value)
   );
   const duplexDisabled =
@@ -168,7 +168,7 @@ export default function ServicesPortal({
       meta: metaParts.join(" · "),
       unitPrice: quote.total,
       qty: 1,
-      image: "./images/studio.webp",
+      image: activePreset ? `./images/print-${activePreset}.webp` : "./images/press.webp",
     });
   };
 
@@ -200,11 +200,11 @@ export default function ServicesPortal({
         <h2 className="text-2xl font-bold">{t.calcTitle}</h2>
         <div role="group" aria-label={isRtl ? "نمونه سفارش‌ها" : "Print presets"} className="preset-options my-5">
           {printChoices.map(choice => (
-            <button type="button" key={choice.id} aria-pressed={activePreset?.id === choice.id}
+            <button type="button" key={choice.id} aria-pressed={activePreset === choice.id}
               onClick={() => applyServicePreset(choice.id)}>
-              <span className="preset-image" style={{ backgroundImage: "url(./images/print-types.webp)", backgroundPosition: choice.position }} />
+              <img className="preset-image" src={`./images/print-${choice.id}.webp`} alt="" />
               {choice[lang]}
-              {activePreset?.id === choice.id && <Check size={18} aria-hidden="true" />}
+              {activePreset === choice.id && <Check size={18} aria-hidden="true" />}
             </button>
           ))}
         </div>
@@ -680,6 +680,7 @@ export default function ServicesPortal({
                   }`}
                 >
                   <div className="w-full">
+                    {hasPreset && <img src={`./images/print-${srv.id}.webp`} alt="" loading="lazy" className="mb-4 aspect-[5/3] w-full rounded-lg object-cover" />}
                     <div className="flex items-center justify-start">
                       <span className="tabular-nums rounded-[2px] bg-[var(--bg-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-main)]">
                         {t.startingFrom} {formatPrice(srv.startingPrice, lang)}

@@ -92,7 +92,7 @@ export default function Footer({ t, lang, contact, announcement, onNavigate, onS
             <p className="max-w-md text-xs sm:text-sm leading-relaxed text-[#C7D6CD]">
               {printing ? t.servicesHeroDesc : t.footerAbout}
             </p>
-            <img src={printing ? "./images/atelier-services.jpg" : "./images/atelier-wide.webp"} className="h-28 w-full object-cover" alt="" loading="lazy" />
+            <img src={printing ? "./images/press.webp" : "./images/boutique.webp"} className="h-28 w-full object-cover" alt="" loading="lazy" />
           </div>
 
           <div className="space-y-3">

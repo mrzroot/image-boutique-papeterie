@@ -384,7 +384,7 @@ export default function App() {
         meta: finishLabel,
         unitPrice: amount,
         qty: 1,
-        image: "./images/cat-gift-packaging.jpg",
+        image: "./images/gift-card.webp",
       },
     ]);
     showToast(
