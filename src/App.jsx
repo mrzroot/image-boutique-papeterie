@@ -110,10 +110,7 @@ export default function App() {
     document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
     // the product page owns the title while it is open
     if (view !== "product") {
-      document.title =
-        lang === "fa"
-          ? "ایمیج بوتیک | چاپ کتاب، جزوه و پایان‌نامه"
-          : "Image Boutique | La Boutique Papeterie · Fine Stationery & Print Atelier";
+      document.title = `${t.brandMain} | ${view === "services" ? t.servicesHeroTitle : t.catalogTitle}`;
     }
     // keep an existing ?lang= in step, otherwise a refresh after toggling would switch back
     const url = new URL(window.location.href);
@@ -212,6 +209,7 @@ export default function App() {
 
   // set by AdminDashboard while the product form has unsaved edits; any way out of the admin asks first
   const adminDirty = useRef(false);
+  const printDraft = useRef({});
   const handleAdminDirty = useCallback((d) => {
     adminDirty.current = d;
   }, []);
@@ -239,7 +237,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    if (view === "services" && preset) {
+      document.getElementById("quote-calculator")?.scrollIntoView({ behavior: "instant" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   }, [view, preset]);
 
   const toastTimer = useRef(null);
@@ -257,7 +259,7 @@ export default function App() {
       scrollId = null;
     }
     if (targetView === "services" && viewFromHash() === "services") {
-      if (scrollId) document.getElementById(scrollId)?.scrollIntoView();
+      if (scrollId) requestAnimationFrame(() => document.getElementById(scrollId)?.scrollIntoView());
       else window.scrollTo({ top: 0 });
       return;
     }
@@ -465,7 +467,6 @@ export default function App() {
             onAddBundle={handleAddBundle}
             onAddGiftCard={handleAddGiftCard}
             onQuickView={handleOpenQuickView}
-            onEnterServices={() => handleNavigate("services")}
             onOpenProduct={handleOpenProduct}
             shipping={cmsContent.shipping}
             contact={cmsContent.contact}
@@ -488,6 +489,7 @@ export default function App() {
           <ServicesPortal
             key={preset}
             preset={preset}
+            printDraft={printDraft}
             t={t}
             lang={lang}
             pricingOverrides={cmsContent.pricing}
@@ -528,6 +530,7 @@ export default function App() {
           t={t}
           lang={lang}
           contact={cmsContent.contact}
+          printing={view === "services"}
           announcement={cmsContent.announcement?.[lang]}
           onNavigate={handleNavigate}
           onSelectCategory={openCategory}
@@ -537,44 +540,52 @@ export default function App() {
       {/* Flush Mobile Bottom Navigation (< 768px phones only) */}
       <nav
         aria-label={lang === "fa" ? "ناوبری موبایل" : "Mobile navigation"}
-        className="fixed bottom-0 inset-x-0 z-40 grid grid-cols-4 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-main)] md:hidden"
+        className="mobile-nav fixed bottom-0 inset-x-0 z-40 grid grid-cols-4 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-main)] md:hidden"
       >
-        <button
-          type="button"
-          onClick={() => handleNavigate("store")}
-          aria-current={view === "store" ? "page" : undefined}
-          className={`flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-semibold ${
-            view === "store" ? "text-[var(--accent-pine)] font-bold" : "text-[var(--ink-sub)]"
-          }`}
-        >
-          <Store className="h-4 w-4" aria-hidden="true" />
-          <span>{t.nav.home}</span>
-        </button>
+        {view === "services" ? (
+          <>
+            <button type="button" className="portal-switch" onClick={() => handleNavigate("store")}>
+              <Store size={18} />{t.nav.collections}
+            </button>
+            <button type="button" onClick={() => handleNavigate("services", "quote-calculator")}>
+              <Printer size={18} />{lang === "fa" ? "سفارش چاپ" : "Quote"}
+            </button>
+            <button type="button" onClick={() => handleNavigate("services", "rates")}>
+              <LayoutGrid size={18} />{t.nav.printRates}
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={() => handleNavigate("store")}
+              aria-current={view === "store" ? "page" : undefined}
+              className={`flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-semibold ${
+                view === "store" ? "text-[var(--accent-pine)] font-bold" : "text-[var(--ink-sub)]"
+              }`}
+            >
+              <Store className="h-4 w-4" aria-hidden="true" />
+              <span>{t.nav.home}</span>
+            </button>
 
-        <button
-          type="button"
-          onClick={() => { openCategory("all"); handleNavigate("shop"); }}
-          aria-current={view === "shop" ? "page" : undefined}
-          className={`flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-semibold ${
-            view === "shop" ? "text-[var(--accent-pine)] font-bold" : "text-[var(--ink-sub)]"
-          }`}
-        >
-          <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-          <span>{lang === "fa" ? "همه محصولات" : "Shop"}</span>
-        </button>
+            <button
+              type="button"
+              onClick={() => { openCategory("all"); handleNavigate("shop"); }}
+              aria-current={view === "shop" ? "page" : undefined}
+              className={`flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-semibold ${
+                view === "shop" ? "text-[var(--accent-pine)] font-bold" : "text-[var(--ink-sub)]"
+              }`}
+            >
+              <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+              <span>{lang === "fa" ? "همه محصولات" : "Shop"}</span>
+            </button>
 
-        <button
-          type="button"
-          onClick={() => handleNavigate("services")}
-          aria-current={view === "services" ? "page" : undefined}
-          className={`flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-semibold ${
-            view === "services" ? "text-[var(--accent-crimson)] font-bold" : "text-[var(--ink-sub)]"
-          }`}
-        >
-          <Printer className="h-4 w-4" aria-hidden="true" />
-          <span>{t.nav.servicesPortal}</span>
-        </button>
-
+            <button type="button" className="portal-switch" onClick={() => handleNavigate("services")}>
+              <Printer size={18} aria-hidden="true" />
+              <span>{lang === "fa" ? t.nav.servicesPortal : "Print"}</span>
+            </button>
+          </>
+        )}
         <button
           type="button"
           onClick={() => setBagOpen(true)}

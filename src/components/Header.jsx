@@ -1,3 +1,4 @@
+import { matchesProduct } from "../utils/productSearch.js";
 import { useState, useEffect } from "react";
 import {
   Search,
@@ -11,6 +12,7 @@ import {
   Sun,
   Moon,
   Store,
+  Printer,
   LayoutDashboard,
 } from "lucide-react";
 import { CATEGORIES } from "../data/catalog";
@@ -37,6 +39,7 @@ export default function Header({
   contactPhone = "0935-383-4393",
   hasLocalDraft = false,
 }) {
+  const printing = view === "services";
   const [collectionsOpen, setCollectionsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -48,14 +51,14 @@ export default function Header({
         setCollectionsOpen(false);
         setMobileMenuOpen(false);
       }
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if (!printing && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearchOpen((prev) => !prev);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [printing]);
 
   useEffect(() => {
     if (view !== "shop") setSearchOpen(false);
@@ -70,16 +73,31 @@ export default function Header({
     onNavigate("store", "catalog");
   };
 
-  const quickMatches = searchQuery.trim()
-    ? products.filter((p) => {
-        if (p.visible === false) return false;
-        const q = searchQuery.trim().toLowerCase();
-        const loc = p[lang] || p.fa || {};
-        return [loc.title, loc.subtitle, p.sku].some((v) => (v || "").toLowerCase().includes(q));
-      }).slice(0, 4)
+  const quickMatches = !printing && searchQuery.trim()
+    ? products.filter((p) => p.visible !== false && matchesProduct(p, searchQuery)).slice(0, 4)
     : [];
 
   const cleanTelHref = `tel:${String(contactPhone || "09353834393").replace(/[^0-9+]/g, "")}`;
+
+  const printMenu = (
+    <>
+      {[
+        ["quote-calculator", t.calcTitle],
+        ["service-list", t.nav.serviceList],
+        ["rates", t.nav.printRates],
+        ["faq", t.faqTitle],
+        ["contact", t.nav.contact],
+      ].map(([id, label]) => (
+        <button key={id} type="button" onClick={() => {
+          setMobileMenuOpen(false);
+          onNavigate("services", id);
+        }}>{label}</button>
+      ))}
+      <button type="button" className="portal-switch" onClick={() => onNavigate("store")}>
+        <Store size={17} aria-hidden="true" />{t.nav.backToShop}
+      </button>
+    </>
+  );
 
   return (
     <header
@@ -168,15 +186,16 @@ export default function Header({
           )}
         </button>
 
-        <button type="button" onClick={() => onNavigate("store")} className="studio-brand">
+        <button type="button" onClick={() => onNavigate(printing ? "services" : "store")} className="studio-brand">
           <img src="./mark.svg" alt="" width="42" height="42" />
           <span>{lang === "fa" ? t.brandMain : "Image Boutique"}
-            <small lang="en" dir="ltr">LA BOUTIQUE PAPETERIE</small>
+            <small lang="en" dir="ltr">{printing ? "PRINT STUDIO" : "LA BOUTIQUE PAPETERIE"}</small>
           </span>
         </button>
 
         {/* End Side Actions */}
         <div className="studio-actions flex items-center gap-1.5">
+          {!printing && <>
           <button
             type="button"
             onClick={() => { setMobileMenuOpen(false); setSearchOpen((prev) => !prev); }}
@@ -215,6 +234,7 @@ export default function Header({
             )}
           </button>
 
+          </>}
           <button
             type="button"
             onClick={onOpenBag}
@@ -238,6 +258,7 @@ export default function Header({
           aria-label={lang === "fa" ? "منوی اصلی" : "Primary"}
           className="studio-nav hidden md:flex items-center gap-4 lg:gap-5 text-xs lg:text-sm font-medium text-[var(--ink-main)]"
         >
+          {printing ? printMenu : <>
           <button
             type="button"
             onClick={() => onNavigate("store")}
@@ -247,11 +268,6 @@ export default function Header({
             }`}
           >
             {t.nav.home}
-          </button>
-
-          <button type="button" onClick={() => onNavigate("services")}
-            aria-current={view === "services" ? "page" : undefined}>
-            {t.nav.servicesPortal}
           </button>
 
           {/* Collections Dropdown */}
@@ -318,18 +334,20 @@ export default function Header({
           <button type="button" onClick={() => onNavigate("store", "new-arrivals")}>
             {lang === "fa" ? "تازه‌ها" : "New arrivals"}
           </button>
-          <button type="button" onClick={() => onNavigate("services", "faq")}>
-            {lang === "fa" ? "پرسش‌های متداول" : "FAQ"}
-          </button>
+          <button type="button" onClick={() => onNavigate("store", "gift-card")}>{t.nav.gifts}</button>
           <button type="button" onClick={() => document.getElementById("contact")?.scrollIntoView()}>
-            {lang === "fa" ? "تماس با ما" : "Contact"}
+            {t.nav.contact}
           </button>
+          <button type="button" className="portal-switch" onClick={() => onNavigate("services")}>
+            <Printer size={17} aria-hidden="true" />{t.nav.servicesPortal}
+          </button>
+          </>}
         </nav>
 
 
 
       {/* Spotlight Search Drawer */}
-      {searchOpen && (
+      {!printing && searchOpen && (
         <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-soft)] px-4 py-4 sm:px-6 animate-page-in">
           <div className="mx-auto max-w-3xl space-y-3">
             <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5">
@@ -419,6 +437,9 @@ export default function Header({
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-4 md:hidden space-y-3 animate-page-in">
+          {printing ? (
+            <nav className="mobile-print-menu">{printMenu}</nav>
+          ) : <>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -462,6 +483,7 @@ export default function Header({
               </button>
             ))}
           </div>
+          </>}
         </div>
       )}
     </header>

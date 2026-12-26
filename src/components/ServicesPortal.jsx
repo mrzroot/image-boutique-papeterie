@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Upload,
+  Check,
   FileText,
   Trash2,
   Plus,
@@ -47,18 +48,27 @@ export default function ServicesPortal({
   tieredPriceRows = [],
   servicesFaq = [],
   onBackToStore,
+  printDraft,
   onAddServiceJob,
 }) {
   const isRtl = lang === "fa";
   const BackArrow = isRtl ? ArrowRight : ArrowLeft;
 
   const initialChoice = printChoices.find(choice => choice.id === preset);
-  const [config, setConfig] = useState({
+  const draftKey = initialChoice?.id || "default";
+  const [config, setConfig] = useState(() => printDraft.current?.[draftKey]?.config ?? {
     ...SERVICE_PRESETS[initialChoice?.id || "bw-digital"],
     pages: preset === "stickers-labels" ? 1 : 48,
     copies: 1,
   });
-  const [coverTheme, setCoverTheme] = useState(preset === "binding-thesis" ? "pine" : "ivory");
+  const [coverTheme, setCoverTheme] = useState(() =>
+    printDraft.current?.[draftKey]?.coverTheme ?? (preset === "binding-thesis" ? "pine" : "ivory")
+  );
+
+  // Keep only print settings while switching sections, never the file or cover text.
+  useEffect(() => {
+    printDraft.current[draftKey] = { config, coverTheme };
+  }, [config, coverTheme, printDraft, draftKey]);
   const [customTitle, setCustomTitle] = useState("");
   const [uploadedFile, setUploadedFile] = useState(null);
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
@@ -163,23 +173,40 @@ export default function ServicesPortal({
   };
 
   return (
-    <main className="paper-grain animate-page-in">
-      <section id="quote-calculator" className="mx-auto max-w-7xl px-4 py-7 sm:px-6">
-        <button type="button" onClick={onBackToStore}
-          className="inline-flex items-center gap-2 text-sm text-[var(--ink-sub)] hover:underline">
-          <BackArrow size={16} aria-hidden="true" />{t.nav.home}
-        </button>
-        <div className="my-5 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold sm:text-3xl">{t.calcTitle}</h1>
-          <div role="group" aria-label={isRtl ? "نمونه سفارش‌ها" : "Print presets"} className="preset-options">
-            {printChoices.map(choice => (
-              <button type="button" key={choice.id}
-                aria-pressed={activePreset?.id === choice.id}
-                onClick={() => applyServicePreset(choice.id)}>
-                {choice[lang]}
+    <main className="print-studio animate-page-in">
+      <section className="press-intro">
+        <div className="mx-auto grid max-w-7xl items-center md:grid-cols-2">
+          <div className="px-5 py-7 sm:px-6 md:py-10 md:pe-10">
+            <button type="button" onClick={onBackToStore} className="inline-flex items-center gap-2 text-sm hover:underline md:hidden">
+              <BackArrow size={16} aria-hidden="true" />{t.nav.backToShop}
+            </button>
+            <p className="hidden text-xs font-semibold tracking-[.24em] md:block" lang="en">IMAGE PRINT STUDIO</p>
+            <h1 className="mt-3 text-3xl font-bold sm:text-4xl lg:text-5xl">{t.servicesHeroTitle}</h1>
+            <p className="mt-3 max-w-md text-sm leading-7 sm:text-base">{t.servicesHeroDesc}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-5">
+              <button type="button" className="press-start" onClick={() => document.getElementById("quote-calculator").scrollIntoView()}>
+                {isRtl ? "شروع سفارش" : "Start an order"}<ChevronDown size={18} />
               </button>
-            ))}
+              <button type="button" className="py-3 text-sm underline underline-offset-4" onClick={() => document.getElementById("rates").scrollIntoView()}>
+                {isRtl ? "جدول تعرفه‌ها" : "View price list"}
+              </button>
+            </div>
           </div>
+          <img src="./images/studio.webp" alt="" width="1536" height="1024"
+            className="hidden h-full max-h-[365px] w-full object-cover md:block" />
+        </div>
+      </section>
+      <section id="quote-calculator" className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10">
+        <h2 className="text-2xl font-bold">{t.calcTitle}</h2>
+        <div role="group" aria-label={isRtl ? "نمونه سفارش‌ها" : "Print presets"} className="preset-options my-5">
+          {printChoices.map(choice => (
+            <button type="button" key={choice.id} aria-pressed={activePreset?.id === choice.id}
+              onClick={() => applyServicePreset(choice.id)}>
+              <span className="preset-image" style={{ backgroundImage: "url(./images/print-types.webp)", backgroundPosition: choice.position }} />
+              {choice[lang]}
+              {activePreset?.id === choice.id && <Check size={18} aria-hidden="true" />}
+            </button>
+          ))}
         </div>
         <div className="grid gap-5 md:grid-cols-12 items-start">
           {/* Configurator Form */}
@@ -238,7 +265,7 @@ export default function ServicesPortal({
                       type="button"
                       aria-label={`${isRtl ? "کاهش" : "Decrease"}: ${label}`}
                       onClick={() => setCount(field, max, config[field] - 1)}
-                      className="inline-flex shrink-0 h-9 w-9 items-center justify-center rounded-[2px] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[#174e43] hover:text-white"
+                      className="inline-flex shrink-0 h-9 w-9 items-center justify-center rounded-[2px] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[#234ab4] hover:text-white"
                     >
                       <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -262,7 +289,7 @@ export default function ServicesPortal({
                       type="button"
                       aria-label={`${isRtl ? "افزایش" : "Increase"}: ${label}`}
                       onClick={() => setCount(field, max, config[field] + 1)}
-                      className="inline-flex shrink-0 h-9 w-9 items-center justify-center rounded-[2px] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[#174e43] hover:text-white"
+                      className="inline-flex shrink-0 h-9 w-9 items-center justify-center rounded-[2px] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[#234ab4] hover:text-white"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -443,6 +470,9 @@ export default function ServicesPortal({
               <span className="mb-1.5 block text-xs font-bold text-[var(--ink-main)]">
                 {t.calcLabels.uploadTitle}
               </span>
+              {uploadedFile && <p className="mb-2 text-sm text-[var(--ink-sub)]">
+                {isRtl ? "فقط نام فایل ثبت می‌شود. فایل را جداگانه برای دفتر بفرستید." : "Only the filename is saved. Send the file separately to the studio."}
+              </p>}
               {uploadedFile ? (
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--accent-pine)]/40 bg-[var(--bg-soft)] px-3.5 py-2.5">
                   <div className="flex items-center gap-3 min-w-0">
@@ -496,10 +526,11 @@ export default function ServicesPortal({
           </div>
 
           {/* Sticky Dark Order Summary + Live Bindery 3D Preview */}
-          <aside tabIndex={-1} id="summary" className="min-w-0 rounded-2xl bg-[#172822] p-4 sm:p-5 text-white md:col-span-5 lg:col-span-4 md:sticky md:top-[148px] md:max-h-[calc(100dvh-164px)] md:overflow-y-auto space-y-4">
-            <h2 className="text-lg font-bold text-white">
-              {t.orderSummary.title}
-            </h2>
+          <aside tabIndex={-1} id="summary" className="min-w-0 rounded-2xl bg-[#152441] p-4 sm:p-5 text-white md:col-span-5 lg:col-span-4 md:sticky md:top-[148px] md:max-h-[calc(100dvh-164px)] md:overflow-y-auto space-y-4">
+            <h2 className="text-lg font-bold text-white">{t.orderSummary.title}</h2>
+            <p className="text-sm leading-6 text-[#e3eafa]">
+              {t.printTypeNames[config.printType]} · {config.size} · {t.sideNames[config.sides]} · {t.bindingNames[config.binding]}
+            </p>
 
             <div aria-live="polite">
               <p className="text-xs text-[#f4efe4]">
@@ -513,7 +544,7 @@ export default function ServicesPortal({
             <button
               type="button"
               onClick={handleAddToBag}
-              className="w-full rounded-xl bg-[#174e43] px-4 py-3 text-xs sm:text-sm font-bold text-white transition hover:opacity-90"
+              className="w-full rounded-xl bg-[#234ab4] px-4 py-3 text-xs sm:text-sm font-bold text-white transition hover:opacity-90"
             >
               {t.orderSummary.addJobBtn}
             </button>
@@ -617,7 +648,7 @@ export default function ServicesPortal({
       </div>
 
       {/* 6 Numbered Services Catalog (Semantic Buttons) */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <section id="service-list" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="mb-6">
           <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-main)]">
             {t.servicesSectionTitle}
@@ -652,6 +683,7 @@ export default function ServicesPortal({
                   </div>
                   <span className="mt-4 block w-full border-t border-[var(--border-subtle)] pt-3 text-xs font-semibold text-[var(--accent-pine)]">
                     {loc.unit}
+                    {hasPreset && <span className="float-end underline underline-offset-4">{isRtl ? "انتخاب" : "Select"}</span>}
                   </span>
                 </Card>
               </div>
@@ -661,7 +693,7 @@ export default function ServicesPortal({
       </section>
 
       {/* Tiered Pricing & Atelier Specifications */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-10">
+      <section id="rates" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-10">
         <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
           <h3 className="mb-5 text-xl font-bold text-[var(--ink-main)]">
             {t.priceTableTitle}
@@ -712,7 +744,7 @@ export default function ServicesPortal({
         </div>
 
         {/* Corporate & Atelier Specs Band */}
-        <div className="rounded-2xl bg-[#172822] p-7 sm:p-10 text-[#FAF6EE]">
+        <div className="rounded-2xl bg-[#152441] p-7 sm:p-10 text-[#FAF6EE]">
           <div className="grid gap-8 lg:grid-cols-12 items-center">
             <div className="space-y-3 lg:col-span-6">
               <h3 className="text-2xl font-bold text-white">

@@ -1,6 +1,6 @@
 # DESIGN.md — Image Boutique | La Boutique Papeterie
 
-The bilingual storefront leads with a print quote and a separate stationery shop. Use the wide and portrait atelier photos with centered, live text. The black navigation and four-column footer frame the catalogue. Keep the CMS slideshow below the product rails and the material sampler and interactive desk in the shop.
+The bilingual home page leads to stationery. The gold navigation button switches between the store and the print studio. Only the studio shows quotes and rates. Both sections share a bag. Use the wide and portrait atelier photos with centered, live text. The black navigation and four-column footer frame the catalogue. Keep the CMS slideshow below the product rails and the material sampler and interactive desk in the shop.
 
 ## Palette and type
 
@@ -17,9 +17,9 @@ Warm paper #FBFAF7, ink #171916, deep green #174E43, black navigation #111111, b
 
 ## Components
 - `ProductCard` is the only product tile (bestsellers, new arrivals, catalog, related): image (object-contain), badge, wishlist, quick view, swatches, title linking to the product page, price, one quiet add-to-bag.
-- `StorefrontSections`: `SectionHead`, `CategoryIndex`, `ProductRail`, `GalleryMosaic` (CMS `socialGallery`), `AtelierIntro`, `TrustSection` (only facts from the CMS: value strip, shipping threshold, contact).
+- `StorefrontSections`: `SectionHead`, `CategoryIndex`, `ProductRail`, `GalleryMosaic` (CMS `socialGallery`), `TrustSection` (only facts from the CMS: value strip, shipping threshold, contact).
 - Routes: `#/` (curated home), `#/shop` (full catalog with filters), `#/product/:id`, `#/services`, `#/services/:preset`, `#/admin`. The admin entry in the header only shows in a browser holding an unpublished draft; the footer link is the owner's way in.
-- Controls in `src/index.css`: `.btn-primary` (green), `.btn-quiet` (outlined ink), `.btn-on-dark`, `.icon-btn`, `.icon-chip`, `.swatch`, `.variant-pill`, `.qty-stepper`.
+- Controls in `src/index.css`: `.btn-primary` (green), `.btn-quiet` (outlined ink), `.portal-switch`, `.icon-btn`, `.icon-chip`, `.swatch`, `.variant-pill`, `.qty-stepper`.
 - Contrast: small brass text uses `--accent-gold-ink`; dark theme lifts pine/crimson text colours to AA.
 
 ## Product imagery & 3D policy

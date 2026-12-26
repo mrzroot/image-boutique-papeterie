@@ -1,4 +1,3 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CATEGORIES } from "../data/catalog";
 import { formatNumber, formatPrice } from "../utils/pricing";
 import ProductCard from "./ProductCard";
@@ -18,7 +17,11 @@ export function SectionHead({ title, subtitle, action = null }) {
 export function CategoryIndex({ t, lang, counts, onSelectCategory }) {
   return (
     <section id="categories" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <SectionHead title={t.categoriesTitle} />
+      <SectionHead title={t.categoriesTitle} action={
+        <a href="#/shop" onClick={() => onSelectCategory("all")} className="text-sm font-semibold underline underline-offset-4">
+          {t.categoryNames.all}
+        </a>
+      } />
       <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {CATEGORIES.filter(cat => cat.id !== "all").map(cat => (
           <li key={cat.id}>
@@ -85,38 +88,6 @@ export function GalleryMosaic({ t, lang, tiles, products, onQuickView }) {
             </button>
           );
         })}
-      </div>
-    </section>
-  );
-}
-
-/** Print atelier introduction: real atelier photo + what the atelier does + entry button. */
-export function AtelierIntro({ t, lang, onEnterServices }) {
-  const Arrow = lang === "fa" ? ArrowLeft : ArrowRight;
-  return (
-    <section id="atelier" className="bg-[var(--accent-deep)] text-[#F5EFE3]">
-      <div className="grid md:grid-cols-2">
-        <div className="relative min-h-[240px] md:min-h-[420px]">
-          <img src="./images/atelier-services.jpg" alt={t.atelierIntro.eyebrow} loading="lazy" decoding="async" width="1376" height="768" className="absolute inset-0 h-full w-full object-cover" />
-        </div>
-        <div className="flex items-center">
-          <div className="atelier-copy py-12 lg:py-16">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">{t.gatewayTitle}</h2>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#D7E3DC]">{t.gatewayDesc}</p>
-            <ul className="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-              {t.atelierIntro.points.map((pt) => (
-                <li key={pt} className="flex items-center gap-2 text-sm text-[#F5EFE3]">
-                  <span className="h-px w-4 bg-[#E7D19F]" aria-hidden="true" />
-                  {pt}
-                </li>
-              ))}
-            </ul>
-            <button type="button" onClick={onEnterServices} className="btn-on-dark mt-8">
-              <span>{t.gatewayButton}</span>
-              <Arrow className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   );

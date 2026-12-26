@@ -3,7 +3,7 @@ import { Phone, Mail, CheckCircle2, LayoutDashboard } from "lucide-react";
 import { printChoices } from "../data/printChoices";
 import { CATEGORIES } from "../data/catalog";
 
-export default function Footer({ t, lang, contact, announcement, onNavigate, onSelectCategory, showNewsletter = true }) {
+export default function Footer({ t, lang, contact, announcement, onNavigate, onSelectCategory, printing = false }) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -24,9 +24,8 @@ export default function Footer({ t, lang, contact, announcement, onNavigate, onS
 
   return (
     <footer id="contact" className="border-t border-[var(--border-subtle)]">
+      {!printing && (<>
       <p className="border-b border-[var(--border-subtle)] px-5 py-4 text-center text-sm">{announcement || t.announcement}</p>
-      {/* Newsletter Strip */}
-      {showNewsletter && (
       <section
         className="px-4 py-10 sm:px-6 transition-colors"
         style={{ backgroundColor: "var(--bg-newsletter)" }}
@@ -73,7 +72,7 @@ export default function Footer({ t, lang, contact, announcement, onNavigate, onS
           )}
         </div>
       </section>
-      )}
+      </>)}
 
       {/* Contact and navigation */}
       <div
@@ -87,21 +86,23 @@ export default function Footer({ t, lang, contact, announcement, onNavigate, onS
                 {t.brandEn}
               </p>
               <p className="font-editorial italic text-sm text-[#D6B36A]">
-                La Boutique Papeterie
+                {printing ? "Print Studio" : "La Boutique Papeterie"}
               </p>
             </div>
             <p className="max-w-md text-xs sm:text-sm leading-relaxed text-[#C7D6CD]">
-              {t.footerAbout}
+              {printing ? t.servicesHeroDesc : t.footerAbout}
             </p>
-            <img src="./images/atelier-services.jpg" className="h-28 w-full object-cover grayscale" alt="" loading="lazy" />
+            <img src={printing ? "./images/atelier-services.jpg" : "./images/hero-boutique.jpg"} className="h-28 w-full object-cover grayscale" alt="" loading="lazy" />
           </div>
 
           <div className="space-y-3">
             <h4 className="text-sm font-bold text-[#D6B36A]">
-              {t.footerCols.boutique}
+              {printing ? t.nav.serviceList : t.footerCols.boutique}
             </h4>
             <ul className="space-y-2 text-xs text-[#DFEAE3]">
-              {CATEGORIES.filter((c) => c.id !== "all").map(({ id: catId }) => (
+              {printing ? printChoices.map(choice => (
+                <li key={choice.id}><a href={`#/services/${choice.id}`}>{choice[lang]}</a></li>
+              )) : CATEGORIES.filter((c) => c.id !== "all").map(({ id: catId }) => (
                   <li key={catId}>
                     <button
                       type="button"
@@ -121,21 +122,19 @@ export default function Footer({ t, lang, contact, announcement, onNavigate, onS
 
           <div className="space-y-3">
             <h4 className="text-sm font-bold text-[#D6B36A]">
-              {t.footerCols.services}
+              {printing ? t.nav.servicesPortal : t.brandMain}
             </h4>
             <ul className="space-y-2 text-xs text-[#DFEAE3]">
-              {printChoices.map(choice => (
-                <li key={choice.id}>
-                  <a href={`#/services/${choice.id}`}>{choice[lang]}</a>
-                </li>
+              {(printing ? [
+                ["quote-calculator", t.calcTitle], ["rates", t.nav.printRates], ["faq", t.faqTitle]
+              ] : [
+                ["favorites", t.nav.newArrivals], ["gift-card", t.nav.gifts], ["heritage", t.nav.story]
+              ]).map(([id, label]) => (
+                <li key={id}><button type="button" onClick={() => onNavigate(printing ? "services" : "store", id)}>{label}</button></li>
               ))}
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate("services", "quote-calculator")}
-                  className="hover:text-white"
-                >
-                  {t.calcTitle}
+                <button type="button" onClick={() => onNavigate(printing ? "store" : "services")}>
+                  {printing ? t.nav.backToShop : t.nav.servicesPortal}
                 </button>
               </li>
             </ul>
@@ -170,8 +169,7 @@ export default function Footer({ t, lang, contact, announcement, onNavigate, onS
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-[#B8C8BE] sm:px-6">
             <span>
-              © {new Intl.DateTimeFormat(lang === "fa" ? "fa-IR-u-ca-persian" : "en-US", { year: "numeric" }).format(new Date())} {t.brandMain} · La Boutique
-              Papeterie
+              © {new Intl.DateTimeFormat(lang === "fa" ? "fa-IR-u-ca-persian" : "en-US", { year: "numeric" }).format(new Date())} {t.brandMain} · {printing ? "Print Studio" : "La Boutique Papeterie"}
             </span>
             <div className="flex items-center gap-4">
               <button

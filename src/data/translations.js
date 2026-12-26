@@ -11,7 +11,12 @@
       collections: "فروشگاه",
       newArrivals: "محبوب‌ترین‌ها",
       story: "درباره بوتیک",
-      servicesPortal: "چاپ و صحافی",
+      servicesPortal: "خدمات چاپ",
+      printRates: "تعرفه‌ها",
+      serviceList: "انواع خدمات",
+      backToShop: "بازگشت به فروشگاه",
+      gifts: "کارت هدیه",
+      contact: "تماس با ما",
     },
     searchPlaceholder: "جستجو در محصولات بوتیک (مثلاً: فلورانس، خودکار، پلنر...)",
     searchTags: ["فلورانس", "خودنویس", "بولت‌ژورنال", "واشی‌تیپ", "باکس هدیه"],
@@ -127,10 +132,6 @@
       shipping: "برای سفارش‌های بالای",
       contactTitle: "پاسخ‌گویی تلفنی",
     },
-    atelierIntro: {
-      eyebrow: "آتلیه چاپ و صحافی",
-      points: ["چاپ دیجیتال رنگی و سیاه‌وسفید", "صحافی جلد سخت و فنر دوبل", "برش استیکر و لیبل", "طلاکوب ساک و باکس"],
-    },
     productPage: {
       back: "بازگشت به فروشگاه",
       details: "جزئیات محصول",
@@ -170,15 +171,9 @@
     noProductsFound: "محصولی با این فیلتر یافت نشد. فیلترها را پاک کنید.",
     clearFilters: "نمایش همه محصولات",
     storyTitle: "درباره ایمیج بوتیک",
-    storyBody:
-      "ایمیج بوتیک (La Boutique Papeterie) تنها یک فروشگاه لوازم‌التحریر نیست؛ پناهگاهی برای دوست‌داران بافت کاغذ، بوی مرکب، هدیه‌دادنِ باسلیقه و پروژه‌های خلاقانه است. علاوه بر ویترین آماده محصولات کلکسیونی، آتلیه خدمات چاپ و صحافی ما آماده اجرای دقیق ایده‌های چاپی و بسته‌بندی برند شماست.",
-    gatewayTitle: "نیاز به چاپ اختصاصی، صحافی پایان‌نامه یا بسته‌بندی برند دارید؟",
-    gatewayDesc:
-      "برای چاپ دیجیتال رنگی و سیاه‌وسفید، پلات معماری، صحافی جلد سخت، تولید استیکر اختصاصی و محاسبه آنلاین تعرفه وارد آتلیه خدمات چاپ شوید.",
-    gatewayButton: "محاسبه هزینه چاپ",
-    servicesHeroTitle: "چاپ و صحافی سفارشی",
-    servicesHeroDesc:
-      "مشخصات چاپ را انتخاب کنید. با هر تغییر، قیمت و پیش‌نمایش سفارش به‌روز می‌شود.",
+    storyBody: "در ایمیج بوتیک می‌توانید از میان دفترهای کتان، کاغذهای طرح‌دار و نوشت‌افزار، وسایل میز کارتان را انتخاب کنید. برای هدیه هم ست‌های آماده و کارت هدیه داریم.",
+    servicesHeroTitle: "چاپ و صحافی",
+    servicesHeroDesc: "تعداد صفحات و نسخه‌ها را وارد کنید و نوع کاغذ و صحافی را انتخاب کنید. قیمت و پیش‌نمایش هم‌زمان تغییر می‌کنند.",
     backToStorefront: "بازگشت به ویترین فروشگاهی",
     trustBar: [
       { title: "آماده‌سازی از ۴ ساعت", sub: "پیک اختصاصی و تحویل حضوری" },
@@ -251,7 +246,7 @@
       jobAddedToast: "سفارش چاپ با مشخصات فنی به سبد خرید اضافه شد.",
       nextTierHint: "برای دریافت تخفیف بیشتر، صفحه یا نسخه اضافه کنید:",
     },
-    servicesSectionTitle: "سرویس‌های اصلی چاپ و صحافی",
+    servicesSectionTitle: "انواع خدمات چاپ",
     startingFrom: "شروع از",
     priceTableTitle: "جدول تعرفه پلکانی چاپ A4 (تومان)",
     priceTableCols: {
@@ -271,13 +266,11 @@
     ],
     faqTitle: "پرسش‌های متداول",
     newsletterTitle: "عضویت در خبرنامه کاغذ و کلکسیون‌های محدود",
-    newsletterDesc:
-      "از رسیدن محموله‌های جدید کاغذ فلورانس، ست‌های محدود و تخفیف‌های فصلی چاپ باخبر شوید.",
+    newsletterDesc: "از تازه‌های فروشگاه و موجود شدن مجموعه‌های محدود باخبر شوید.",
     newsletterPlaceholder: "ایمیل خود را وارد کنید...",
     newsletterBtn: "عضویت با ایمیل",
     newsletterSuccess: "پیش‌نویس ایمیل عضویت باز شد؛ با ارسال آن، عضو خبرنامه می‌شوید.",
-    footerAbout:
-      "ایمیج بوتیک (La Boutique Papeterie): ویترین تخصصی نوشت‌افزار هنری و کاغذهای فاخر به همراه آتلیه خدمات چاپ، صحافی و بسته‌بندی اختصاصی.",
+    footerAbout: "فروشگاه ایمیج بوتیک، مجموعه‌ای از کاغذهای تزیینی، دفتر، نوشت‌افزار و لوازم بسته‌بندی هدیه.",
     footerCols: {
       boutique: "بخش فروشگاهی",
       services: "چاپ و صحافی",
@@ -349,6 +342,11 @@
       newArrivals: "Favorites",
       story: "Our Craft",
       servicesPortal: "Print services",
+      printRates: "Rates",
+      serviceList: "Services",
+      backToShop: "Back to shop",
+      gifts: "Gift cards",
+      contact: "Contact",
     },
     searchPlaceholder: "Search boutique stationery (e.g. Florentine, Pen, Journal...)",
     searchTags: ["Florentine", "Fountain Pen", "Journal", "Washi", "Gift Box"],
@@ -464,10 +462,6 @@
       shipping: "On orders over",
       contactTitle: "Talk to the atelier",
     },
-    atelierIntro: {
-      eyebrow: "Print & bindery atelier",
-      points: ["Color and mono digital print", "Hardcover and wire binding", "Sticker and label cutting", "Foil-stamped bags and boxes"],
-    },
     productPage: {
       back: "Back to the boutique",
       details: "Product details",
@@ -506,16 +500,10 @@
     quickView: "Quick View",
     noProductsFound: "No items match your current filter.",
     clearFilters: "Reset Filters",
-    storyTitle: "Where Parisian & Florentine Paper Craft Meets Precision Printing",
-    storyBody:
-      "Image Boutique (La Boutique Papeterie) is both an aesthetic haven for paper lovers and a full-spectrum bespoke print atelier. Browse ready-to-ship European stationery in our storefront, or enter our print studio whenever you need calibrated digital printing, bookbinding, or foil-stamped brand packaging.",
-    gatewayTitle: "Looking for Custom Printing, Bookbinding or Branded Packaging?",
-    gatewayDesc:
-      "Enter our dedicated Print Atelier for live tiered quote calculation, digital color & B&W press, architectural plotting, hardcover thesis binding, and custom die-cut stickers.",
-    gatewayButton: "Enter Print & Bespoke Services",
-    servicesHeroTitle: "Bespoke Digital Printing, Bookbinding & Brand Packaging",
-    servicesHeroDesc:
-      "Transparent tiered pricing, fine cotton & specialty paper stocks, an instant quote, and one checkout shared with your boutique cart.",
+    storyTitle: "About Image Boutique",
+    storyBody: "Explore linen journals, decorative papers and pens for your desk, or choose a gift set or a gift card for someone else.",
+    servicesHeroTitle: "Print & binding",
+    servicesHeroDesc: "Enter your pages and copies, then choose your paper and binding. The price and preview update as you go.",
     backToStorefront: "Back to Boutique Storefront",
     trustBar: [
       { title: "Ready in as Little as 4 Hours", sub: "Same-day courier or studio pickup" },
@@ -606,16 +594,14 @@
       { value: "10 pcs", label: "Minimum Boutique Foil & Box Run" },
       { value: "4 hrs", label: "Digital Print Turnaround (up to 600 impressions)" },
     ],
-    faqTitle: "Storefront & Print Atelier FAQ",
+    faqTitle: "Print FAQ",
     newsletterTitle: "Join the Papeterie Dispatch",
-    newsletterDesc:
-      "Receive early access to Florentine paper drops, seasonal planner releases, and atelier promotions.",
+    newsletterDesc: "Get updates on new arrivals and limited collections.",
     newsletterPlaceholder: "Enter your email address...",
     newsletterBtn: "Subscribe by email",
     newsletterSuccess:
       "Your email app opened a sign-up message — send it to join the newsletter.",
-    footerAbout:
-      "Image Boutique (La Boutique Papeterie): curated European stationery and decorative paper storefront with an integrated bespoke print & bindery atelier.",
+    footerAbout: "Discover journals, stationery, decorative papers and gift wrapping at Image Boutique.",
     footerCols: {
       boutique: "Storefront",
       services: "Print Atelier",

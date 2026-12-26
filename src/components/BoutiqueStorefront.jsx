@@ -1,3 +1,4 @@
+import { matchesProduct } from "../utils/productSearch.js";
 import { useState } from "react";
 import {
   ArrowLeft,
@@ -7,15 +8,14 @@ import {
   Heart,
   SlidersHorizontal,
   ShoppingBag,
-  X,
+  Search,
 } from "lucide-react";
 import { CATEGORIES } from "../data/catalog";
 import { formatPrice, formatNumber } from "../utils/pricing";
 import ProductCard from "./ProductCard";
-import { CategoryIndex, ProductRail, GalleryMosaic, AtelierIntro, TrustSection } from "./StorefrontSections";
+import { CategoryIndex, ProductRail, GalleryMosaic, TrustSection } from "./StorefrontSections";
 import BoutiqueExtras from "./BoutiqueExtras";
 import MaterialSampler from "./MaterialSampler";
-import { printChoices } from "../data/printChoices";
 
 export default function BoutiqueStorefront({
   t,
@@ -38,7 +38,6 @@ export default function BoutiqueStorefront({
   onAddBundle,
   onAddGiftCard,
   onQuickView,
-  onEnterServices,
   onOpenProduct,
   shipping,
   contact,
@@ -78,16 +77,11 @@ export default function BoutiqueStorefront({
   const activePinProduct = visibleProducts.find((p) => p.id === activePin?.id);
   const pinLoc = activePinProduct ? activePinProduct[lang] || activePinProduct.fa : null;
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredProducts = visibleProducts.filter((p) => {
     if (selectedCategory !== "all" && p.category !== selectedCategory)
       return false;
     if (wishlistOnly && !wishlist.includes(p.id)) return false;
-    if (!normalizedQuery) return true;
-    const loc = p[lang] || p.fa || {};
-    return [loc.title, loc.subtitle, loc.description, p.sku].some((v) =>
-      (v || "").toLowerCase().includes(normalizedQuery)
-    );
+    return matchesProduct(p, searchQuery);
   }).sort((a, b) => {
     if (sortBy === "priceAsc") return a.price - b.price;
     if (sortBy === "priceDesc") return b.price - a.price;
@@ -124,20 +118,21 @@ export default function BoutiqueStorefront({
             </h1>
             <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-[var(--ink-sub)]">
               <span aria-live="polite">{formatNumber(filteredProducts.length, lang)} {isRtl ? "محصول" : "products"}</span>
-              {normalizedQuery && (
-                <button type="button" onClick={() => onSearchChange("")}
-                  aria-label={isRtl ? "پاک کردن جستجو" : "Clear search"}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-soft)] px-4 py-2">
-                  <span className="max-w-44 truncate">{searchQuery}</span><X size={16} />
-                </button>
-              )}
             </div>
           </div>
 
+          <label className="flex min-h-11 w-full items-center gap-2 border-b border-[var(--border-strong)] px-1 focus-within:border-[var(--accent-pine)] md:max-w-xs">
+            <Search size={18} aria-hidden="true" />
+            <input type="search" className="min-w-0 flex-1 py-2 text-base"
+              aria-label={isRtl ? "جستجو در فروشگاه" : "Search the shop"}
+              placeholder={isRtl ? "نام محصول یا کد کالا" : "Product name or code"}
+              value={searchQuery} onChange={e => onSearchChange(e.target.value)} />
+          </label>
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={onToggleWishlistOnly}
+              aria-pressed={wishlistOnly}
               className={`inline-flex h-10 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition ${
                 wishlistOnly
                   ? "border-[var(--accent-crimson)] bg-[var(--accent-crimson)] text-white"
@@ -391,35 +386,16 @@ export default function BoutiqueStorefront({
         </picture>
         <div className="studio-copy">
           <p className="studio-kicker" lang="en" dir="ltr">IMAGE BOUTIQUE</p>
-          <h1>{isRtl ? "چاپ و صحافی" : "Print & bind"}</h1>
-          <p className="studio-info">{isRtl ? "کتاب، جزوه و پایان‌نامه" : "Books, handouts and theses"}</p>
+          <h1>{isRtl ? "کاغذ و قلم" : "Paper & ink"}</h1>
+          <p className="studio-info">{isRtl ? "دفتر، نوشت‌افزار و هدایای کاغذی" : "Journals, stationery and gifts"}</p>
           <div className="studio-links">
-            <button type="button" onClick={onEnterServices}>
-              {isRtl ? "محاسبه هزینه چاپ" : "Get a quote"}<ArrowForward size={18} />
+            <a className="shop-primary" href="#/shop" onClick={() => onSelectCategory("all")}>
+              {isRtl ? "مشاهده محصولات" : "Shop all"}<ArrowForward size={18} />
+            </a>
+            <button type="button" onClick={() => document.getElementById("gift-card")?.scrollIntoView()}>
+              {isRtl ? "کارت هدیه" : "Gift cards"}
             </button>
-            <a href="#/shop" onClick={() => onSelectCategory("all")}>
-              {isRtl ? "فروشگاه" : "Shop"}
-            </a>
           </div>
-        </div>
-      </section>
-
-      <section className="studio-services mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex items-center justify-between gap-3">
-          <h2>{isRtl ? "خدمات چاپ" : "Print services"}</h2>
-          <a href="#/services" className="inline-flex items-center gap-2 text-sm font-bold text-[var(--accent-pine)]">
-            {isRtl ? "همه خدمات" : "All services"}<ArrowForward size={18} />
-          </a>
-        </div>
-        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4">
-          {printChoices.map(choice => (
-            <a key={choice.id} href={`#/services/${choice.id}`} className="print-tile">
-              <span className="flex items-center justify-between gap-1">
-                {choice[lang]}<ArrowForward size={20} aria-hidden="true" />
-              </span>
-              <div style={{ backgroundImage: "url(./images/print-types.webp)", backgroundPosition: choice.position }} />
-            </a>
-          ))}
         </div>
       </section>
 
@@ -477,8 +453,6 @@ export default function BoutiqueStorefront({
       />
 
       <GalleryMosaic t={t} lang={lang} tiles={socialGallery} products={visibleProducts} onQuickView={onQuickView} />
-
-      <AtelierIntro t={t} lang={lang} onEnterServices={onEnterServices} />
 
       {/* 7. Editorial Heritage Story Section */}
       <section
