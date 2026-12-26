@@ -7,7 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Heart,
-  SlidersHorizontal,
+  SlidersHorizontal, LayoutGrid, Rows2,
   ShoppingBag,
   Search,
 } from "lucide-react";
@@ -45,6 +45,7 @@ export default function BoutiqueStorefront({
   page = "home",
 }) {
   const [slideIdx, setSlideIdx] = useState(0);
+  const [listView, setListView] = useState(false);
   const [sortBy, setSortBy] = useState("featured");
   const [activePinIdx, setActivePinIdx] = useState(0);
   const isRtl = lang === "fa";
@@ -118,6 +119,10 @@ export default function BoutiqueStorefront({
               {wishlistOnly ? t.wishlist : selectedCategory === "all" ? t.catalogTitle : t.categoryNames[selectedCategory]}
             </h1>
             <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-[var(--ink-sub)]">
+              <div className="catalog-switch" role="group" aria-label={isRtl ? "شیوهٔ نمایش" : "View options"}>
+                <button type="button" aria-pressed={!listView} aria-label={isRtl ? "نمای شبکه‌ای" : "Grid view"} onClick={() => setListView(false)}><LayoutGrid size={17}/></button>
+                <button type="button" aria-pressed={listView} aria-label={isRtl ? "نمای فهرستی" : "List view"} onClick={() => setListView(true)}><Rows2 size={17}/></button>
+              </div>
               <span aria-live="polite">{formatNumber(filteredProducts.length, lang)} {isRtl ? "محصول" : "products"}</span>
             </div>
           </div>
@@ -217,9 +222,9 @@ export default function BoutiqueStorefront({
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 md:grid-cols-3">
+              <div className={listView ? "catalog-list" : "grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 md:grid-cols-3"}>
                 {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} {...cardProps} isWished={wishlist.includes(product.id)} />
+                  <ProductCard key={product.id} listView={listView} product={product} {...cardProps} isWished={wishlist.includes(product.id)} />
                 ))}
               </div>
             )}

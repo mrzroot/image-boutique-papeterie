@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Gift, Plus } from "lucide-react";
+import { Gift, Plus, RotateCw } from "lucide-react";
 import { formatPrice } from "../utils/pricing";
 
 const GIFT_AMOUNTS = [500000, 1000000, 2000000, 5000000];
@@ -37,6 +37,7 @@ export default function BoutiqueExtras({
   const [recipient, setRecipient] = useState("");
   const [message, setMessage] = useState("");
 
+  const [showNote, setShowNote] = useState(false);
   const finish = CARD_FINISHES[cardDesign] || CARD_FINISHES.pine;
 
   const handleGiftCardSubmit = (e) => {
@@ -133,63 +134,33 @@ export default function BoutiqueExtras({
       <section id="gift-card" className="mx-auto max-w-7xl px-4 sm:px-6">
         <div>
           <div className="grid items-center gap-10 border-y border-[var(--border-subtle)] py-12 lg:grid-cols-12">
-            {/* Live Metallic-Foil Card Preview */}
-            <div style={{ background: "linear-gradient(#130a0480,#130a0470),url(./images/ribbon.webp) center/cover" }} className="lg:col-span-5 flex flex-col items-center justify-center bg-[var(--bg-soft)] px-4 py-8 sm:p-10 lg:py-20">
-              <div
-                className="relative flex aspect-[16/10] w-full max-w-md flex-col justify-between overflow-hidden rounded-[6px] border p-6 shadow-md transition-colors duration-300"
-                style={{
-                  backgroundColor: finish.bg,
-                  color: finish.text,
-                  borderColor: `${finish.border}88`,
-                }}
-              >
-                <div
-                  className="pointer-events-none absolute inset-3 rounded-[3px] border"
-                  style={{ borderColor: `${finish.border}45` }}
-                />
-
-                <div className="relative z-10 flex items-start justify-between gap-3">
-                  <div>
-                    <p className="eyebrow">
-                      IMAGE BOUTIQUE
-                    </p>
-                    <p className="font-editorial italic text-xs opacity-85">
-                      La Boutique Papeterie
-                    </p>
-                  </div>
-                  <span
-                    className="inline-flex items-center gap-1 rounded-[2px] px-2.5 py-0.5 text-xs font-bold"
-                    style={{
-                      backgroundColor: `${finish.border}22`,
-                      color: finish.accent,
-                    }}
-                  >
-                    <Gift className="h-3 w-3" aria-hidden="true" />
+            <div className="gift-stage lg:col-span-5" style={{
+              backgroundImage: "linear-gradient(#130a0470,#130a0490),url(./images/ribbon.webp)",
+              "--paper": finish.bg, "--letter": finish.text, "--foil": finish.border, "--accent": finish.accent,
+            }}>
+              <button type="button" id="gift-preview" className="gift-turn" onClick={() => setShowNote(!showNote)}
+                aria-label={showNote ? (lang === "fa" ? "دیدن روی کارت" : "View front") : (lang === "fa" ? "دیدن پشت کارت" : "View back")}>
+                <span className="gift-leaf" data-back={showNote}>
+                  <span className="gift-face" aria-hidden={showNote}>
+                    <svg viewBox="0 0 360 220" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth=".75">
+                      {Array.from({ length: 26 }, (_, i) => (
+                        <ellipse key={i} cx="180" cy="110" rx="50" ry="174" transform={"rotate(" + (i * 180 / 26) + " 180 110)"} />
+                      ))}
+                    </svg>
+                    <span dir="ltr" lang="en">IMAGE BOUTIQUE</span>
+                    <strong key={cardAmount}>{formatPrice(cardAmount, lang)}</strong>
                     <span>{t.giftCard.cardBadge}</span>
                   </span>
-                </div>
-
-                <div className="relative z-10 my-auto py-2 text-center space-y-1">
-                  {recipient.trim() && (
-                    <p className="text-xs font-semibold opacity-90">
-                      {recipient.trim()}
-                    </p>
-                  )}
-                  <p className="tabular-nums text-2xl sm:text-3xl font-bold tracking-tight">
-                    {formatPrice(cardAmount, lang)}
-                  </p>
-                  {message.trim() && (
-                    <p className="text-xs opacity-80 line-clamp-1">
-                      «{message.trim()}»
-                    </p>
-                  )}
-                </div>
-
-                <div className="relative z-10 flex items-center justify-between text-xs font-latin-ui opacity-75">
-                  <span>DIGITAL GIFT CARD</span>
-                  <span>LA BOUTIQUE PAPETERIE</span>
-                </div>
-              </div>
+                  <span className="gift-face gift-note" aria-hidden={!showNote}>
+                    <bdi>{recipient.trim() || (lang === "fa" ? "برای تو" : "For you")}</bdi>
+                    <bdi>{message.trim() || (lang === "fa" ? "پیامتان اینجا نوشته می‌شود" : "Your message goes here")}</bdi>
+                    <span dir="ltr">IMAGE BOUTIQUE</span>
+                  </span>
+                </span>
+                <span className="flip-label"><RotateCw size={15} aria-hidden="true" />
+                  {showNote ? (lang === "fa" ? "دیدن روی کارت" : "View front") : (lang === "fa" ? "دیدن پشت کارت" : "View back")}
+                </span>
+              </button>
             </div>
 
             {/* Gift Card Configurator Form */}
@@ -215,7 +186,7 @@ export default function BoutiqueExtras({
                     <button
                       key={amt}
                       type="button"
-                      onClick={() => setCardAmount(amt)}
+                      onClick={() => { setCardAmount(amt); setShowNote(false); }}
                       aria-pressed={cardAmount === amt}
                       className={`tabular-nums rounded-[3px] border px-3 py-2.5 text-xs font-bold transition ${
                         cardAmount === amt
@@ -240,7 +211,7 @@ export default function BoutiqueExtras({
                       <button
                         key={key}
                         type="button"
-                        onClick={() => setCardDesign(key)}
+                        onClick={() => { setCardDesign(key); setShowNote(false); }}
                         aria-pressed={selected}
                         className={`inline-flex items-center gap-2 rounded-[3px] border px-3.5 py-2 text-xs font-semibold transition ${
                           selected
@@ -269,6 +240,7 @@ export default function BoutiqueExtras({
                   </label>
                   <input
                     id="giftcard-recipient"
+                    onFocus={() => setShowNote(true)}
                     type="text"
                     maxLength={40}
                     value={recipient}
@@ -284,17 +256,27 @@ export default function BoutiqueExtras({
                   >
                     {t.giftCard.messageLabel}
                   </label>
-                  <input
+                  <textarea
                     id="giftcard-message"
-                    type="text"
+                    onFocus={() => setShowNote(true)}
+                    rows={3}
                     maxLength={60}
                     value={message}
-                    onChange={(e) => setMessage(e.target.value)}
+                    onChange={(e) => setMessage(e.target.value.replace(/[\r\n]/g, " "))}
                     placeholder={t.giftCard.messagePlaceholder}
                     className="w-full rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-soft)] px-4 py-2.5 text-xs sm:text-sm text-[var(--ink-main)] placeholder:text-[var(--ink-sub)]"
                   />
                 </div>
               </div>
+
+              <button type="button" className="btn-quiet w-full lg:hidden" onClick={() => {
+                setShowNote(Boolean(recipient.trim() || message.trim()));
+                const preview = document.getElementById("gift-preview");
+                preview.focus({ preventScroll: true });
+                preview.scrollIntoView({ block: "center" });
+              }}>
+                {lang === "fa" ? "پیش‌نمایش کارت" : "Preview card"}
+              </button>
 
               <button
                 type="submit"

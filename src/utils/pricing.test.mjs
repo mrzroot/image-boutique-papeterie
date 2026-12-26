@@ -145,3 +145,10 @@ assert.equal(mergeSiteContent(current, { settings: { adminPasscodeHash: "1405" }
 assert.equal(mergeSiteContent(current, { settings: { adminPasscodeHash: hashedDefault } }).settings.adminPasscodeHash, hashedDefault);
 
 console.log("All pricing, CMS store, and formatting assertions passed.");
+
+const minimum = calculatePrintQuote({ printType: "bw", sides: "single", pages: 1, copies: 1, paperStock: "tahrir80", binding: "none" });
+assert.equal(minimum.minimumAdjustment, 23200);
+assert.equal(duplex.minimumAdjustment, 0);
+for (const q of [minimum, duplex, overridden, plot, calculatePrintQuote({ size:"B5", pages:113 })]) {
+  assert.equal(q.printAndPaper + Math.round(q.bindingCost) - q.discountAmount + q.minimumAdjustment, q.total);
+}

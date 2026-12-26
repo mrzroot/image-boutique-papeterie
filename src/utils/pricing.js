@@ -124,6 +124,8 @@ export function calculatePrintQuote(
     totalSheets,
     discountRate,
     discountAmount,
+    printAndPaper: Math.round(rawSubtotal) - Math.round(bindingCost),
+    minimumAdjustment: total - Math.round(rawSubtotal - discountAmount),
     bindingCost,
     perCopy,
     total,

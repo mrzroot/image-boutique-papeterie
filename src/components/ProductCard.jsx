@@ -13,6 +13,7 @@ export default function ProductCard({
   onQuickView,
   onOpenProduct,
   showSubtitle = true,
+  listView = false,
 }) {
   const [variantIdx, setVariantIdx] = useState(0);
   const loc = product[lang] || product.fa;
@@ -80,7 +81,7 @@ export default function ProductCard({
         </div>
       </div>
 
-      <div className="mt-3.5 flex flex-col gap-1">
+      <div className="product-caption mt-3.5 flex flex-col gap-1">
         <a
           href={`#/product/${product.id}`}
           onClick={(e) => {
@@ -92,11 +93,12 @@ export default function ProductCard({
         >
           {loc.title}
         </a>
+        {listView && <span className="text-sm text-[var(--ink-sub)]">{product.specs3d?.[lang] || loc.subtitle}</span>}
         <span className="tabular-nums shrink-0 whitespace-nowrap text-sm font-semibold text-[var(--accent-pine)]">
           {formatPrice(product.price, lang)}
         </span>
       </div>
-      {showSubtitle && (
+      {showSubtitle && !listView && (
         <p className="mt-1 text-xs text-[var(--ink-sub)] line-clamp-1">{loc.subtitle}</p>
       )}
 

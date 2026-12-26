@@ -536,10 +536,21 @@ export default function ServicesPortal({
               <p className="text-xs text-[#f4efe4]">
                 {t.orderSummary.total}
               </p>
-              <p className="tabular-nums mt-0.5 text-2xl font-bold text-white">
+              <p key={quote.total} className="quote-total tabular-nums mt-0.5 text-2xl font-bold text-white">
                 {formatPrice(quote.total, lang)}
               </p>
             </div>
+
+            <details className="print-receipt">
+              <summary>{isRtl ? "ریز هزینه‌ها" : "Price breakdown"}</summary>
+              <dl>
+                <div><dt>{isRtl ? "چاپ و کاغذ" : "Printing and paper"}</dt><dd>{formatPrice(quote.printAndPaper, lang)}</dd></div>
+                <div><dt>{isRtl ? "صحافی" : "Binding"}</dt><dd>{formatPrice(quote.bindingCost, lang)}</dd></div>
+                {quote.discountAmount > 0 && <div><dt>{t.orderSummary.discount} ({pct(quote.discountRate)})</dt><dd>{formatPrice(-quote.discountAmount, lang)}</dd></div>}
+                {quote.minimumAdjustment > 0 && <div><dt>{isRtl ? "تفاوت تا حداقل سفارش" : "Minimum charge adjustment"}</dt><dd>{formatPrice(quote.minimumAdjustment, lang)}</dd></div>}
+                <div><dt>{t.orderSummary.total}</dt><dd>{formatPrice(quote.total, lang)}</dd></div>
+              </dl>
+            </details>
 
             <button
               type="button"

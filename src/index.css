@@ -760,3 +760,58 @@ html[dir=rtl] .studio-brand { font:700 1.75rem/1.48 Amiri,serif; }
 @media(prefers-reduced-motion:reduce) {
   .tick[aria-current] .playing::after { animation-duration:8.5s!important; animation-timing-function:step-end; }
 }
+
+/* Gift card */
+.gift-stage { background-size:cover; background-position:center; padding:clamp(2rem,5vw,6rem) 6%; }
+.gift-turn { display:block; width:min(100%,29rem); margin:auto; perspective:1100px; container-type:inline-size; }
+.gift-leaf { display:grid; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.22,.72,.2,1); }
+.gift-leaf[data-back=true] { transform:rotateY(180deg); }
+.gift-face {
+  position:relative; grid-area:1/1; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  min-height:62cqw; padding:7cqw; overflow:hidden; border-radius:3cqw; border:1px solid var(--foil);
+  background:linear-gradient(125deg,transparent 22%,#ffffff12 45%,transparent 65%),var(--paper);
+  color:var(--letter); box-shadow:0 20px 40px #0006; backface-visibility:hidden; transition:background-color .4s;
+}
+.gift-face::before { content:""; position:absolute; inset:2.4cqw; border:1px solid var(--foil); border-radius:1.7cqw; opacity:.65; }
+.gift-face svg { position:absolute; inset:0; height:100%; width:100%; opacity:.22; color:var(--foil); }
+.gift-face span { font-size:clamp(.75rem,3.6cqw,1rem); color:var(--accent); }
+.gift-face span[dir] { font:500 3.1cqw Inter,sans-serif; letter-spacing:.32em; }
+.gift-face strong { font-size:6.8cqw; position:relative; }
+.gift-note { transform:rotateY(180deg); justify-content:center; gap:2cqw; overflow-wrap:anywhere; }
+.gift-note bdi { max-width:100%; font-size:clamp(.85rem,4cqw,1.2rem); line-height:1.75; }
+.gift-note bdi:first-child { font-weight:700; color:var(--accent); }
+.flip-label { display:flex; gap:.6rem; align-items:center; justify-content:center; margin:1.8rem auto 0; color:white; font-size:.9rem; text-shadow:0 1px 3px #000; }
+.gift-turn:hover .flip-label svg { transform:rotate(90deg); transition:transform .5s; }
+#gift-card :is(input,textarea) { font-size:1rem; }
+@media(min-width:1024px) { #gift-card form .btn-quiet { display:none; } }
+#gift-card form button { min-height:2.8rem; }
+#gift-card form button[aria-pressed=true] { background:#153c30; color:white; }
+@media(max-width:1023px) { #gift-card .gift-stage { padding:1.5rem 5%; } }
+
+/* Catalogue */
+.catalog-switch { display:flex; border:1px solid var(--border-strong); }
+.catalog-switch button { display:grid; place-items:center; width:2.55rem; height:2.5rem; }
+.catalog-switch button[aria-pressed=true] { background:var(--ink-main); color:var(--bg-page); }
+.catalog-list .product-card { display:grid; grid-template-columns:clamp(10rem,20vw,14rem) 1fr minmax(10rem,22%); align-items:center; gap:2rem; padding:1.25rem 0; border-top:1px solid var(--border-strong); }
+.catalog-list .product-caption { margin:0; gap:.65rem; }
+.catalog-list .product-caption a { font-size:1.2rem; }
+.catalog-list .card-order { margin:0; padding:0; flex-direction:column; align-items:stretch; }
+@media(max-width:719px) {
+  .catalog-list .product-card { grid-template-columns:38% minmax(0,1fr); gap:1rem; }
+  .catalog-list .product-caption a { font-size:.96rem; }
+  .catalog-list .card-order { grid-column:1/-1; flex-direction:row; align-items:center; }
+  .catalog-list .card-order > div { flex:1; }
+  .catalog-list .product-card .product-card__reveal { width:2rem; height:2rem; }
+  #catalog > div:first-child > div:first-child { gap:.5rem; }
+}
+
+/* Quote */
+.print-receipt summary { padding:.65rem 0; color:#f2dba5; font-size:.9rem; cursor:pointer; }
+.print-receipt dl { padding:1rem; background:#fcf7e9; color:#35251a; font-size:.85rem; }
+.print-receipt dl div { display:flex; gap:.75rem; justify-content:space-between; padding:.35rem 0; }
+.print-receipt dd { white-space:nowrap; }
+.print-receipt dl div:last-child { border-top:1px dashed #a58765; margin-top:.4rem; padding-top:.7rem; font-weight:bold; }
+@media(prefers-reduced-motion:no-preference) {
+  .quote-total,.gift-face strong,.print-receipt[open] dl { animation:rise .35s both; }
+  .catalog-list .product-caption { animation:rise .4s both; }
+}
