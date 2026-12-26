@@ -138,7 +138,7 @@ export default function ProductMedia({ product, variantIdx = 0, lang = "fa", com
         </div>
       )}
 
-      {!accurateMode && <p className="text-xs text-[var(--ink-sub)]">{s.noModel}</p>}
+      {!showPhoto && !accurateMode && <p className="text-xs text-[var(--ink-sub)]">{s.noModel}</p>}
     </div>
   );
 }
@@ -154,7 +154,13 @@ function ZoomablePhoto({ src, alt, s, heightClass }) {
   return (
     <button
       type="button"
-      onClick={() => setZoomed((z) => !z)}
+      onClick={(event) => {
+        if (!zoomed) {
+          if (event.detail) track(event);
+          else setOrigin("50% 50%");
+        }
+        setZoomed(!zoomed);
+      }}
       onPointerDown={track}
       onPointerMove={(e) => zoomed && track(e)}
       aria-label={zoomed ? s.zoomOut : s.zoomIn}

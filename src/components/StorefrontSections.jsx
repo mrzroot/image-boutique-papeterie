@@ -1,5 +1,5 @@
 import { CATEGORIES } from "../data/catalog";
-import { formatNumber, formatPrice } from "../utils/pricing";
+import { formatPrice } from "../utils/pricing";
 import ProductCard from "./ProductCard";
 
 export function SectionHead({ title, subtitle, action = null }) {
@@ -14,33 +14,27 @@ export function SectionHead({ title, subtitle, action = null }) {
   );
 }
 
-export function CategoryIndex({ t, lang, counts, onSelectCategory }) {
+const illustrations = {
+  notebooks: "M10 6h24q4 0 4 4v31H12q-4 0-4-4V10q0-4 2-4Zm-1 32q0-3 4-3h25M15 6v29M29 35v10l-3-3-3 3V35M21 14h11m-11 5h8",
+  papers: "m5 15 29-9 9 29-29 9zM9 13l3-8 26 8M14 24q7-14 15-2t-5 12q-9-3-4-10t7 2q1 5-3 3M32 9l8 27",
+  pens: "M6 42 30 18m-24 24 4-19 14-10 11 11-10 14zM24 13l5-5 11 11-5 5M32 11l6-7 7 7-7 6M21 27a2 2 0 1 0 0 .1",
+  stickers: "M6 23a16 16 0 1 0 32 0 16 16 0 1 0-32 0M15 23a7 7 0 1 0 14 0 7 7 0 1 0-14 0M22 39h22l-3-4 3-5h-8M11 17l2-2m9-5v2m10 4-2 1M10 28l2-1m12 7v2",
+  packaging: "M7 21v20h34V21M4 14h40v7H4zM21 14v27m6-27v27M24 14C8 15 9 3 15 5q6 0 9 9c16 1 15-11 9-9q-6 0-9 9Z",
+  printmaking: "M9 6h30v14H9zM13 6v14M5 13H3v13h18v5h6v-5h17V13h-2M21 31l-1 10q4 6 8 0l-1-10"
+};
+
+export function CategoryIndex({ t, onSelectCategory }) {
   return (
-    <section id="categories" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <SectionHead title={t.categoriesTitle} action={
-        <a href="#/shop" onClick={() => onSelectCategory("all")} className="text-sm font-semibold underline underline-offset-4">
-          {t.categoryNames.all}
+    <nav id="categories" aria-label={t.categoriesTitle}>
+      {CATEGORIES.filter(cat => cat.id !== "all").map(cat => (
+        <a key={cat.id} href="#/shop" onClick={() => onSelectCategory(cat.id)}>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+            <path d={illustrations[cat.id]} />
+          </svg>
+          {t.categoryNames[cat.id]}
         </a>
-      } />
-      <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        {CATEGORIES.filter(cat => cat.id !== "all").map(cat => (
-          <li key={cat.id}>
-            <a href="#/shop" onClick={() => onSelectCategory(cat.id)} className="group block">
-              <div className="overflow-hidden rounded-2xl">
-                <img src={cat.image} alt="" width="400" height="400"
-                  className="aspect-[6/5] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              </div>
-              <div className="mt-3 flex items-center justify-between gap-1 text-sm font-bold">
-                {t.categoryNames[cat.id]}
-                <span className="rounded-full bg-[var(--bg-soft)] px-2 text-xs text-[var(--ink-sub)]">
-                  {formatNumber(counts(cat.id), lang)}<span className="sr-only">{lang === "fa" ? " محصول" : " items"}</span>
-                </span>
-              </div>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+      ))}
+    </nav>
   );
 }
 

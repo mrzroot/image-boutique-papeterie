@@ -180,7 +180,7 @@ export default function ServicesPortal({
             <button type="button" onClick={onBackToStore} className="inline-flex items-center gap-2 text-sm hover:underline md:hidden">
               <BackArrow size={16} aria-hidden="true" />{t.nav.backToShop}
             </button>
-            <p className="hidden text-xs font-semibold tracking-[.24em] md:block" lang="en">IMAGE PRINT STUDIO</p>
+
             <h1 className="mt-3 text-3xl font-bold sm:text-4xl lg:text-5xl">{t.servicesHeroTitle}</h1>
             <p className="mt-3 max-w-md text-sm leading-7 sm:text-base">{t.servicesHeroDesc}</p>
             <div className="mt-5 flex flex-wrap items-center gap-5">
@@ -193,7 +193,7 @@ export default function ServicesPortal({
             </div>
           </div>
           <img src="./images/studio.webp" alt="" width="1536" height="1024"
-            className="hidden h-full max-h-[365px] w-full object-cover md:block" />
+            className="w-full h-40 md:h-full max-h-[365px] object-cover" />
         </div>
       </section>
       <section id="quote-calculator" className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10">
@@ -677,7 +677,7 @@ export default function ServicesPortal({
                     <h3 className="mt-4 text-base font-bold text-[var(--ink-main)]">
                       {loc.title}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--ink-sub)]">
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-sub)]">
                       {loc.desc}
                     </p>
                   </div>

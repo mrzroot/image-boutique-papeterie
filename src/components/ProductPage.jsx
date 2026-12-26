@@ -60,7 +60,7 @@ export default function ProductPage({
   const specs = product.specs3d?.[lang] || product.specs3d?.fa;
 
   return (
-    <main className="animate-page-in">
+    <main className="product-detail animate-page-in">
       <nav aria-label={lang === "fa" ? "مسیر صفحه" : "Breadcrumb"} className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
         <ol className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-sub)]">
           <li>
@@ -79,7 +79,8 @@ export default function ProductPage({
           <ProductMedia product={product} variantIdx={variantIdx} lang={lang} />
         </div>
 
-        <div className="lg:col-span-6 lg:sticky lg:top-28 lg:self-start">
+        <div className="lg:col-span-6 lg:sticky lg:top-40 lg:self-start">
+          <p className="mb-3 text-sm text-[var(--ink-sub)]">{t.categoryNames[product.category]}　/　<bdi>{product.sku}</bdi></p>
           <h1 className="text-3xl sm:text-[2.5rem] font-bold leading-[1.35] text-[var(--ink-main)]">{loc.title}</h1>
           <p className="mt-2 text-[15px] text-[var(--ink-sub)]">{loc.subtitle}</p>
 

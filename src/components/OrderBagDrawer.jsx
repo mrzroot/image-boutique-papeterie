@@ -290,7 +290,7 @@ export default function OrderBagDrawer({
         aria-modal="true"
         aria-label={t.bagDrawer.title}
         ref={dialogRef}
-        className="animate-drawer-in flex h-full w-full max-w-md flex-col bg-[var(--bg-page)] text-[var(--ink-main)] shadow-2xl border-s border-[var(--border-subtle)]"
+        className="order-sheet animate-drawer-in flex h-full w-full max-w-md flex-col bg-[var(--bg-page)] text-[var(--ink-main)] shadow-2xl border-s border-[var(--border-subtle)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header + Bag / History Tabs */}
@@ -298,7 +298,7 @@ export default function OrderBagDrawer({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <ShoppingBag className="h-5 w-5 text-[var(--accent-pine)]" aria-hidden="true" />
-              <h2 className="text-base font-bold text-[var(--ink-main)]">
+              <h2 className="text-xl font-bold text-[var(--ink-main)]">
                 {t.bagDrawer.title}
               </h2>
             </div>
@@ -630,6 +630,11 @@ export default function OrderBagDrawer({
                     </div>
                   </div>
 
+                  <p className="text-sm leading-7 text-[var(--ink-sub)]">
+                    {lang === "fa"
+                      ? "خلاصهٔ سفارش روی همین دستگاه ذخیره می‌شود. در مرحلهٔ بعد آن را با ایمیل یا پیامک برای ما بفرستید تا پرداخت و تحویل را هماهنگ کنیم."
+                      : "Your order summary will be saved on this device. Next, email or text it to us to arrange payment and delivery."}
+                  </p>
                   <div className="flex gap-2 pt-2">
                     <button
                       type="button"

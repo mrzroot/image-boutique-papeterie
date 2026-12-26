@@ -1,10 +1,10 @@
 # DESIGN.md — Image Boutique | La Boutique Papeterie
 
-The bilingual home page leads to stationery. The gold navigation button switches between the store and the print studio. Only the studio shows quotes and rates. Both sections share a bag. Use the wide and portrait atelier photos with centered, live text. The black navigation and four-column footer frame the catalogue. Keep the CMS slideshow below the product rails and the material sampler and interactive desk in the shop.
+The bilingual home page leads to stationery. The gold navigation button switches between the store and the print studio. Only the studio shows quotes and rates. Both sections share a bag. Pair the hoopoe print with live display type on warm paper. Use the illustrated category links for navigation and reserve product photographs for shopping. The black navigation and four-column footer frame the catalogue. Keep the CMS slideshow below the product rails and the material sampler and interactive desk in the shop.
 
 ## Palette and type
 
-Warm paper #FBFAF7, ink #171916, deep green #174E43, black navigation #111111, brass #875C27. Estedad for Persian titles, Vazirmatn for body and controls, Inter for English, Georgia for the English masthead and lead title.
+Warm paper #FBF8F0, ink #171916, deep green #174E43, black navigation #111111, brass #875C27. Amiri for Persian display titles, Estedad for product names, Vazirmatn for body and controls, Inter for English, Georgia for the English masthead and lead title.
 
 ## Radius, Elevation & Glass Discipline
 - Use small corners for print imagery, larger radii on calculator controls and circles for swatches.

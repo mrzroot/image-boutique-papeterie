@@ -114,7 +114,7 @@ export default function BoutiqueStorefront({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-[var(--ink-main)]">
-              {t.catalogTitle}
+              {wishlistOnly ? t.wishlist : selectedCategory === "all" ? t.catalogTitle : t.categoryNames[selectedCategory]}
             </h1>
             <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-[var(--ink-sub)]">
               <span aria-live="polite">{formatNumber(filteredProducts.length, lang)} {isRtl ? "محصول" : "products"}</span>
@@ -380,17 +380,13 @@ export default function BoutiqueStorefront({
   return (
     <main className="paper-grain animate-page-in">
       <section className="studio-hero">
-        <picture>
-          <source media="(max-width: 680px)" srcSet="./images/atelier-phone.webp" />
-          <img src="./images/atelier-wide.webp" alt="" fetchPriority="high" />
-        </picture>
+        <img src="./images/hoopoe.webp" width="1536" height="1024" alt="" fetchPriority="high" />
         <div className="studio-copy">
-          <p className="studio-kicker" lang="en" dir="ltr">IMAGE BOUTIQUE</p>
-          <h1>{isRtl ? "کاغذ و قلم" : "Paper & ink"}</h1>
+          <h1>{isRtl ? <>کاغذ <em>و</em> قلم</> : <>Paper <em>&amp;</em> ink</>}</h1>
           <p className="studio-info">{isRtl ? "دفتر، نوشت‌افزار و هدایای کاغذی" : "Journals, stationery and gifts"}</p>
           <div className="studio-links">
             <a className="shop-primary" href="#/shop" onClick={() => onSelectCategory("all")}>
-              {isRtl ? "مشاهده محصولات" : "Shop all"}<ArrowForward size={18} />
+              {isRtl ? "دیدن همهٔ محصولات" : "Shop all"}<ArrowForward size={18} />
             </a>
             <button type="button" onClick={() => document.getElementById("gift-card")?.scrollIntoView()}>
               {isRtl ? "کارت هدیه" : "Gift cards"}
@@ -400,11 +396,11 @@ export default function BoutiqueStorefront({
       </section>
 
       {/* 2. Category index */}
-      <CategoryIndex t={t} lang={lang} counts={countByCategory} onSelectCategory={onSelectCategory} />
+      <CategoryIndex t={t} onSelectCategory={onSelectCategory} />
 
       {/* 3. Bestsellers & new arrivals */}
-      <ProductRail id="favorites" title={t.favoritesTitle} subtitle={t.favoritesSubtitle} products={favorites} cardProps={cardProps} />
-      <ProductRail id="new-arrivals" tone="surface" title={t.newArrivals.title} subtitle={t.newArrivals.subtitle} products={newArrivals} cardProps={cardProps} columns={newArrivals.length === 3 ? 3 : 4} />
+      <ProductRail id="favorites" title={t.favoritesTitle} products={favorites} cardProps={cardProps} />
+      <ProductRail id="new-arrivals" tone="surface" title={t.newArrivals.title} products={newArrivals} cardProps={cardProps} columns={newArrivals.length === 3 ? 3 : 4} />
 
       <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 sm:pt-8">
         <div className="print-cover">

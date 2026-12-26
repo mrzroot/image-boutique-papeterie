@@ -97,7 +97,7 @@ export default function BoutiqueExtras({
                       <h3 className="text-base font-bold text-[var(--ink-main)]">
                         {loc.title}
                       </h3>
-                      <p className="text-xs leading-relaxed text-[var(--ink-sub)]">
+                      <p className="text-sm leading-7 text-[var(--ink-sub)]">
                         {loc.items}
                       </p>
                     </div>
@@ -134,9 +134,9 @@ export default function BoutiqueExtras({
         <div>
           <div className="grid items-center gap-10 border-y border-[var(--border-subtle)] py-12 lg:grid-cols-12">
             {/* Live Metallic-Foil Card Preview */}
-            <div className="lg:col-span-5 flex flex-col items-center justify-center">
+            <div className="lg:col-span-5 flex flex-col items-center justify-center bg-[var(--bg-soft)] px-4 py-8 sm:p-10 lg:py-20">
               <div
-                className="relative flex aspect-[16/10] w-full max-w-md flex-col justify-between overflow-hidden rounded-[6px] border p-6 shadow-xl transition-colors duration-300"
+                className="relative flex aspect-[16/10] w-full max-w-md flex-col justify-between overflow-hidden rounded-[6px] border p-6 shadow-md transition-colors duration-300"
                 style={{
                   backgroundColor: finish.bg,
                   color: finish.text,

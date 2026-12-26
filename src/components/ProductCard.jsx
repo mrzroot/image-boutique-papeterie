@@ -80,7 +80,7 @@ export default function ProductCard({
         </div>
       </div>
 
-      <div className="mt-3.5 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+      <div className="mt-3.5 flex flex-col gap-1">
         <a
           href={`#/product/${product.id}`}
           onClick={(e) => {
@@ -88,7 +88,7 @@ export default function ProductCard({
             e.preventDefault();
             onOpenProduct(product, variantIdx);
           }}
-          className="text-sm sm:text-[15px] font-semibold leading-snug text-[var(--ink-main)] hover:text-[var(--accent-pine)]"
+          className="text-sm sm:text-base font-semibold leading-relaxed text-start text-[var(--ink-main)] hover:text-[var(--accent-pine)]"
         >
           {loc.title}
         </a>
@@ -100,7 +100,7 @@ export default function ProductCard({
         <p className="mt-1 text-xs text-[var(--ink-sub)] line-clamp-1">{loc.subtitle}</p>
       )}
 
-      <div className="mt-3 flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="card-order">
         <div className="flex min-h-5 min-w-0 items-center gap-2">
           {product.swatches?.length > 1 && (
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.modal?.selectVariant || "Variant"}>
@@ -118,7 +118,7 @@ export default function ProductCard({
               ))}
             </div>
           )}
-          <span className="truncate text-xs text-[var(--ink-sub)]">{variants[variantIdx]}</span>
+          <span className="text-xs text-[var(--ink-sub)]">{variants[variantIdx]}</span>
         </div>
 
         <button
