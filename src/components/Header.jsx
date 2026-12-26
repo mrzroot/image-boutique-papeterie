@@ -16,35 +16,6 @@ import {
 import { CATEGORIES } from "../data/catalog";
 import { formatPrice, formatNumber } from "../utils/pricing";
 
-function BrandCrest() {
-  return (
-    <svg
-      viewBox="0 0 36 36"
-      fill="none"
-      aria-hidden="true"
-      className="h-7 w-7 text-[var(--accent-pine)] transition-transform duration-500 group-hover:scale-105"
-    >
-      <circle
-        cx="18"
-        cy="18"
-        r="16.5"
-        stroke="currentColor"
-        strokeWidth="1.15"
-        strokeDasharray="2 2"
-      />
-      <circle cx="18" cy="18" r="13.5" stroke="var(--accent-gold)" strokeWidth="1" />
-      <path
-        d="M18 8.5L23 19.5L18 27L13 19.5L18 8.5Z"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinejoin="round"
-      />
-      <path d="M18 15.5V27" stroke="var(--accent-gold)" strokeWidth="1.2" />
-      <circle cx="18" cy="15.5" r="1.4" fill="var(--accent-crimson)" />
-    </svg>
-  );
-}
-
 export default function Header({
   t,
   lang,
@@ -63,7 +34,6 @@ export default function Header({
   wishlistOnly,
   onQuickView,
   products = [],
-  announcement = "",
   contactPhone = "0935-383-4393",
   hasLocalDraft = false,
 }) {
@@ -87,7 +57,13 @@ export default function Header({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    if (view !== "shop") setSearchOpen(false);
+    setMobileMenuOpen(false);
+  }, [view]);
+
   const handleCategoryClick = (catId) => {
+    setSearchOpen(false);
     setCollectionsOpen(false);
     setMobileMenuOpen(false);
     onSelectCategory(catId);
@@ -107,45 +83,34 @@ export default function Header({
 
   return (
     <header
-      className="sticky top-0 z-40 border-b border-[var(--border-subtle)] backdrop-blur-md transition-colors"
+      className="sticky top-0 z-40 backdrop-blur-md transition-colors"
       style={{ backgroundColor: "var(--header-bg)" }}
     >
-      {/* Top Announcement & Utility Bar */}
+      {/* Boutique masthead */}
       <div
-        className="text-[#FAF6EE] text-xs border-b border-[var(--accent-gold)]/25"
+        className="utility-strip text-xs"
         style={{ backgroundColor: "var(--topbar-bg)" }}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <a
-              href={cleanTelHref}
-              className="hidden items-center gap-1.5 text-[#D8E5DD] hover:text-white sm:inline-flex font-latin-ui transition"
-              dir="ltr"
-            >
-              <Phone className="h-3.5 w-3.5 text-[#D6B36A]" aria-hidden="true" />
+        <div className="masthead mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="tools flex items-center gap-2">
+            <a href={cleanTelHref} className="inline-flex items-center gap-2 whitespace-nowrap hover:underline" dir="ltr">
+              <Phone size={15} aria-hidden="true" />
               <span>{contactPhone}</span>
             </a>
-            <span className="hidden text-white/20 sm:inline" aria-hidden="true">|</span>
-            <p className="min-w-0 truncate text-[#F2EFE8]">
-              {announcement || t.announcement}
-            </p>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {/* Admin entry: owner-only (draft in this browser) — customers use the store */}
             {(hasLocalDraft || view === "admin") && (
             <button
               type="button"
               onClick={() => onNavigate("admin")}
               aria-label={lang === "fa" ? "داشبورد مدیریت" : "Admin Dashboard"}
-              className={`relative inline-flex items-center gap-1 rounded-[3px] border px-2 py-0.5 text-xs font-semibold transition ${
+              className={`relative inline-flex items-center gap-1 rounded-xl border px-2 py-0.5 text-xs font-semibold transition ${
                 view === "admin"
                   ? "border-[#E7D19F] bg-[#E7D19F] text-[#123126]"
-                  : "border-white/25 bg-white/10 text-[#FAF6EE] hover:bg-white/20"
+                  : "border-current hover:underline"
               }`}
             >
               <LayoutDashboard className="h-3 w-3" aria-hidden="true" />
-              <span>{lang === "fa" ? "مدیریت" : "Admin"}</span>
+              <span className="hidden lg:inline">{lang === "fa" ? "مدیریت" : "Admin"}</span>
               {hasLocalDraft && (
                 <span
                   title={lang === "fa" ? "تغییرات منتشرنشده" : "Unpublished local draft"}
@@ -160,26 +125,16 @@ export default function Header({
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === "light" ? t.themeDark : t.themeLight}
-              className="inline-flex items-center gap-1 rounded-[3px] border border-white/25 bg-white/10 px-2 py-0.5 text-xs font-semibold text-[#FAF6EE] transition hover:bg-white/20"
+              className="inline-flex items-center"
             >
-              {theme === "light" ? (
-                <>
-                  <Moon className="h-3 w-3 text-[#E7D19F]" aria-hidden="true" />
-                  <span className="hidden sm:inline">{t.themeDark}</span>
-                </>
-              ) : (
-                <>
-                  <Sun className="h-3 w-3 text-[#E7D19F]" aria-hidden="true" />
-                  <span className="hidden sm:inline">{t.themeLight}</span>
-                </>
-              )}
+              {theme === "light" ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
             </button>
 
             <button
               type="button"
               onClick={onToggleLang}
               aria-label={lang === "fa" ? "FA / EN، تغییر زبان به انگلیسی" : "FA / EN, switch to Persian"}
-              className="inline-flex items-center gap-1 rounded-[3px] border border-[#D6B36A]/50 px-2 py-0.5 text-xs font-semibold tracking-wider text-white transition hover:bg-[#D6B36A] hover:text-[#123126] font-latin-ui"
+              dir="ltr" className="inline-flex items-center gap-1 font-semibold tracking-wider"
             >
               <span
                 className={
@@ -198,109 +153,11 @@ export default function Header({
               </span>
             </button>
           </div>
-        </div>
-      </div>
-
-      {/* Main Storefront Navigation */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        {/* Desktop Storefront Links */}
-        <nav
-          aria-label={lang === "fa" ? "منوی اصلی" : "Primary"}
-          className="hidden md:flex items-center gap-4 lg:gap-5 text-xs lg:text-sm font-medium text-[var(--ink-main)]"
-        >
-          <button
-            type="button"
-            onClick={() => onNavigate("store")}
-            className={`transition hover:text-[var(--accent-gold)] whitespace-nowrap ${
-              view === "store" ? "font-bold text-[var(--accent-pine)]" : ""
-            }`}
-          >
-            {t.nav.home}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onNavigate("store", "favorites")}
-            className="hidden lg:inline-block transition hover:text-[var(--accent-gold)] whitespace-nowrap"
-          >
-            {t.nav.newArrivals}
-          </button>
-
-          {/* Collections Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setCollectionsOpen(true)}
-            onMouseLeave={() => setCollectionsOpen(false)}
-          >
-            <button
-              type="button"
-              aria-expanded={collectionsOpen}
-              aria-haspopup="true"
-              onClick={() => setCollectionsOpen((o) => !o)}
-              className="inline-flex items-center gap-1 transition hover:text-[var(--accent-gold)] whitespace-nowrap"
-            >
-              <span>{t.nav.collections}</span>
-              <ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
-            </button>
-            {collectionsOpen && (
-              <div className="absolute start-0 top-full pt-2.5 w-72 z-50">
-                <div className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-atelier">
-                  {CATEGORIES.map((cat) => (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => handleCategoryClick(cat.id)}
-                      className="flex w-full items-center justify-between gap-3 rounded-[3px] px-3 py-2 text-start text-sm text-[var(--ink-main)] transition hover:bg-[var(--bg-soft)] group"
-                    >
-                      <div className="flex items-center gap-3">
-                        <img
-                          src={cat.image}
-                          alt=""
-                          width="36"
-                          height="36"
-                          className="h-9 w-9 rounded-[3px] object-cover border border-[var(--border-subtle)]"
-                        />
-                        <span className="font-medium">
-                          {t.categoryNames[cat.id]}
-                        </span>
-                      </div>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink-sub)] opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onNavigate("store", "heritage")}
-            className="hidden xl:inline-block transition hover:text-[var(--accent-gold)] whitespace-nowrap"
-          >
-            {t.nav.story}
-          </button>
-
-          {/* Separated Services Portal Trigger */}
-          <span className="text-[var(--border-strong)]" aria-hidden="true">|</span>
-          <button
-            type="button"
-            onClick={() => onNavigate("services")}
-            className={`inline-flex items-center gap-1 text-xs font-semibold transition whitespace-nowrap ${
-              view === "services"
-                ? "text-[var(--accent-crimson)] underline underline-offset-4"
-                : "text-[var(--ink-sub)] hover:text-[var(--accent-gold)]"
-            }`}
-          >
-            <span>{t.nav.servicesPortal}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </nav>
-
         {/* Mobile Menu Button (< 768px only) */}
         <button
           type="button"
-          onClick={() => setMobileMenuOpen((v) => !v)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-main)] md:hidden"
+          onClick={() => { setSearchOpen(false); setMobileMenuOpen((v) => !v); }}
+          className="menu-toggle inline-flex h-11 w-11 items-center justify-center md:hidden"
           aria-label={lang === "fa" ? "منو" : "Menu"}
           aria-expanded={mobileMenuOpen}
         >
@@ -311,33 +168,21 @@ export default function Header({
           )}
         </button>
 
-        {/* Center Brand Crest */}
-        <button
-          type="button"
-          onClick={() => onNavigate("store")}
-          className="flex items-center gap-2 text-center group shrink-0"
-        >
-          <div className="hidden lg:block">
-            <BrandCrest />
-          </div>
-          <div className="flex flex-col items-center sm:items-start">
-            <span className="text-lg font-bold sm:text-xl text-[var(--ink-main)] group-hover:text-[var(--accent-gold)] transition">
-              {lang === "fa" ? t.brandMain : t.brandEn}
-            </span>
-            <span className="font-editorial italic text-xs lg:text-[13px] text-[var(--accent-pine)] tracking-wide">
-              {lang === "fa" ? "Image Boutique" : "La Boutique Papeterie"}
-            </span>
-          </div>
+        <button type="button" onClick={() => onNavigate("store")} className="studio-brand">
+          <img src="./mark.svg" alt="" width="42" height="42" />
+          <span>{lang === "fa" ? t.brandMain : "Image Boutique"}
+            <small lang="en" dir="ltr">LA BOUTIQUE PAPETERIE</small>
+          </span>
         </button>
 
         {/* End Side Actions */}
-        <div className="flex items-center gap-2">
+        <div className="studio-actions flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setSearchOpen((prev) => !prev)}
+            onClick={() => { setMobileMenuOpen(false); setSearchOpen((prev) => !prev); }}
             aria-label={lang === "fa" ? "جستجو" : "Search"}
             aria-expanded={searchOpen}
-            className={`inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-[3px] border transition ${
+            className={`inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition ${
               searchOpen
                 ? "border-[var(--accent-pine)] bg-[var(--accent-pine)] text-white"
                 : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:border-[var(--accent-gold)]"
@@ -353,7 +198,7 @@ export default function Header({
               onNavigate("store", "catalog");
             }}
             aria-label={t.wishlist}
-            className={`relative hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-[3px] border transition ${
+            className={`relative hidden md:inline-flex h-10 w-10 items-center justify-center rounded-xl border transition ${
               wishlistOnly
                 ? "border-[var(--accent-crimson)] bg-[var(--accent-crimson)]/15 text-[var(--accent-crimson)]"
                 : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:border-[var(--accent-gold)]"
@@ -374,10 +219,10 @@ export default function Header({
             type="button"
             onClick={onOpenBag}
             aria-label={t.bag}
-            className="relative inline-flex h-11 sm:h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-[3px] border border-[var(--accent-gold)]/45 bg-[var(--accent-deep)] px-3.5 text-xs sm:text-sm font-semibold text-[#FAF6EE] transition hover:bg-[var(--accent-pine)]"
+            className="relative inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium"
           >
-            <ShoppingBag className="h-4 w-4 text-[#E7D19F]" aria-hidden="true" />
-            <span className="hidden sm:inline">{t.bag}</span>
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden lg:inline">{t.bag}</span>
             {cartCount > 0 && (
               <span className="tabular-nums inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent-crimson)] px-1.5 text-xs font-bold text-white font-latin-ui">
                 {formatNumber(cartCount, lang)}
@@ -385,22 +230,120 @@ export default function Header({
             )}
           </button>
         </div>
+        </div>
       </div>
+
+      {/* Desktop Storefront Links */}
+        <nav
+          aria-label={lang === "fa" ? "منوی اصلی" : "Primary"}
+          className="studio-nav hidden md:flex items-center gap-4 lg:gap-5 text-xs lg:text-sm font-medium text-[var(--ink-main)]"
+        >
+          <button
+            type="button"
+            onClick={() => onNavigate("store")}
+            aria-current={view === "store" ? "page" : undefined}
+            className={`transition hover:text-[var(--accent-gold)] whitespace-nowrap ${
+              view === "store" ? "font-bold text-[var(--accent-pine)]" : ""
+            }`}
+          >
+            {t.nav.home}
+          </button>
+
+          <button type="button" onClick={() => onNavigate("services")}
+            aria-current={view === "services" ? "page" : undefined}>
+            {t.nav.servicesPortal}
+          </button>
+
+          {/* Collections Dropdown */}
+          <div
+            className="relative"
+            onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setCollectionsOpen(false); }}
+          >
+            <button
+              type="button"
+              aria-expanded={collectionsOpen}
+              aria-current={view === "shop" ? "page" : undefined}
+              onClick={() => setCollectionsOpen((o) => !o)}
+              className="inline-flex items-center gap-1 transition hover:text-[var(--accent-gold)] whitespace-nowrap"
+            >
+              <span>{t.nav.collections}</span>
+              <ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+            </button>
+            {collectionsOpen && (
+              <div className="absolute start-0 top-full w-72 z-50 text-[var(--ink-main)]">
+                <div className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-atelier">
+                  {CATEGORIES.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => handleCategoryClick(cat.id)}
+                      className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-start text-sm text-[var(--ink-main)] transition hover:bg-[var(--bg-soft)] group"
+                    >
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={cat.image}
+                          alt=""
+                          width="36"
+                          height="36"
+                          className="h-9 w-9 rounded-xl object-cover border border-[var(--border-subtle)]"
+                        />
+                        <span className="font-medium">
+                          {t.categoryNames[cat.id]}
+                        </span>
+                      </div>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink-sub)] opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate("store", "favorites")}
+            className="hidden lg:inline-block transition hover:text-[var(--accent-gold)] whitespace-nowrap"
+          >
+            {t.nav.newArrivals}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate("store", "heritage")}
+            className="hidden lg:inline-block transition hover:text-[var(--accent-gold)] whitespace-nowrap"
+          >
+            {t.nav.story}
+          </button>
+
+          <button type="button" onClick={() => onNavigate("store", "new-arrivals")}>
+            {lang === "fa" ? "تازه‌ها" : "New arrivals"}
+          </button>
+          <button type="button" onClick={() => onNavigate("services", "faq")}>
+            {lang === "fa" ? "پرسش‌های متداول" : "FAQ"}
+          </button>
+          <button type="button" onClick={() => document.getElementById("contact")?.scrollIntoView()}>
+            {lang === "fa" ? "تماس با ما" : "Contact"}
+          </button>
+        </nav>
+
+
 
       {/* Spotlight Search Drawer */}
       {searchOpen && (
         <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-soft)] px-4 py-4 sm:px-6 animate-page-in">
           <div className="mx-auto max-w-3xl space-y-3">
-            <div className="flex items-center gap-2.5 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5">
+            <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5">
               <Search className="h-4 w-4 text-[var(--accent-pine)]" aria-hidden="true" />
               <label htmlFor="boutique-search" className="sr-only">
                 {t.searchPlaceholder}
               </label>
               <input
                 id="boutique-search"
+                onKeyDown={e => { if (e.key === "Enter") setSearchOpen(false); }}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => {
+                  if (view !== "shop") onSelectCategory("all");
                   onSearchChange(e.target.value);
                   if (view !== "shop") onNavigate("shop");
                 }}
@@ -426,10 +369,12 @@ export default function Header({
                   key={tag}
                   type="button"
                   onClick={() => {
+                    onSelectCategory("all");
                     onSearchChange(tag);
+                    setSearchOpen(false);
                     onNavigate("store", "catalog");
                   }}
-                  className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-main)] transition hover:border-[var(--accent-gold)]"
+                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-main)] transition hover:border-[var(--accent-gold)]"
                 >
                   {tag}
                 </button>
@@ -453,7 +398,7 @@ export default function Header({
                       alt=""
                       width="48"
                       height="48"
-                      className="h-12 w-12 rounded-[3px] object-cover bg-[var(--bg-soft)]"
+                      className="h-12 w-12 rounded-xl object-cover bg-[var(--bg-soft)]"
                     />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-xs font-bold text-[var(--ink-main)]">
@@ -481,7 +426,7 @@ export default function Header({
                 setMobileMenuOpen(false);
                 onNavigate("store");
               }}
-              className={`inline-flex items-center gap-1.5 rounded-[3px] px-3 py-3 text-sm font-semibold text-start ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-3 text-sm font-semibold text-start ${
                 view === "store"
                   ? "bg-[var(--accent-pine)] text-white"
                   : "bg-[var(--bg-soft)] text-[var(--ink-main)]"
@@ -496,7 +441,7 @@ export default function Header({
                 setMobileMenuOpen(false);
                 onNavigate("services");
               }}
-              className={`rounded-[3px] px-3 py-3 text-sm font-semibold text-start ${
+              className={`rounded-xl px-3 py-3 text-sm font-semibold text-start ${
                 view === "services"
                   ? "bg-[var(--accent-crimson)] text-white"
                   : "bg-[var(--bg-soft)] text-[var(--ink-main)] border border-[var(--border-subtle)]"
@@ -511,7 +456,7 @@ export default function Header({
                 key={cat.id}
                 type="button"
                 onClick={() => handleCategoryClick(cat.id)}
-                className="rounded-[3px] bg-[var(--bg-surface)] px-3 py-2.5 text-xs text-start text-[var(--ink-main)] border border-[var(--border-subtle)]"
+                className="rounded-xl bg-[var(--bg-surface)] px-3 py-2.5 text-xs text-start text-[var(--ink-main)] border border-[var(--border-subtle)]"
               >
                 {t.categoryNames[cat.id]}
               </button>

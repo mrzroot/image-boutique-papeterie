@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Phone, Mail, CheckCircle2, ArrowUpRight, LayoutDashboard } from "lucide-react";
+import { Phone, Mail, CheckCircle2, LayoutDashboard } from "lucide-react";
+import { printChoices } from "../data/printChoices";
 import { CATEGORIES } from "../data/catalog";
 
-export default function Footer({ t, lang, contact, onNavigate, onSelectCategory, showNewsletter = true }) {
+export default function Footer({ t, lang, contact, announcement, onNavigate, onSelectCategory, showNewsletter = true }) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -22,7 +23,8 @@ export default function Footer({ t, lang, contact, onNavigate, onSelectCategory,
   };
 
   return (
-    <footer className="border-t border-[var(--border-subtle)]">
+    <footer id="contact" className="border-t border-[var(--border-subtle)]">
+      <p className="border-b border-[var(--border-subtle)] px-5 py-4 text-center text-sm">{announcement || t.announcement}</p>
       {/* Newsletter Strip */}
       {showNewsletter && (
       <section
@@ -40,14 +42,14 @@ export default function Footer({ t, lang, contact, onNavigate, onSelectCategory,
           </div>
 
           {subscribed ? (
-            <div className="inline-flex items-center gap-2 rounded-[3px] bg-[var(--accent-pine)] px-5 py-3 text-xs font-semibold text-white">
+            <div className="inline-flex items-center gap-2 rounded-sm bg-[var(--accent-pine)] px-5 py-3 text-xs font-semibold text-white">
               <CheckCircle2 className="h-4 w-4 text-[#9BD4B8]" aria-hidden="true" />
               <span>{t.newsletterSuccess}</span>
             </div>
           ) : (
             <form
               onSubmit={handleSubscribe}
-              className="flex w-full max-w-md items-center gap-2 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1.5"
+              className="flex w-full max-w-md items-center gap-2 rounded-sm border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1.5"
             >
               <label htmlFor="newsletter-email" className="sr-only">
                 {t.newsletterPlaceholder}
@@ -63,7 +65,7 @@ export default function Footer({ t, lang, contact, onNavigate, onSelectCategory,
               />
               <button
                 type="submit"
-                className="rounded-[3px] bg-[var(--accent-pine)] px-5 py-2.5 text-xs font-bold text-white transition hover:opacity-90"
+                className="rounded-sm bg-[var(--accent-pine)] px-5 py-2.5 text-xs font-bold text-white transition hover:opacity-90"
               >
                 {t.newsletterBtn}
               </button>
@@ -73,13 +75,13 @@ export default function Footer({ t, lang, contact, onNavigate, onSelectCategory,
       </section>
       )}
 
-      {/* Main Botanical / Obsidian Footer */}
+      {/* Contact and navigation */}
       <div
         className="text-[#E6ECE8] border-t border-[var(--accent-gold)]/25"
         style={{ backgroundColor: "var(--footer-bg)" }}
       >
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-12">
-          <div className="space-y-4 md:col-span-5">
+        <div className="footer-columns mx-auto grid max-w-7xl gap-y-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="space-y-4">
             <div>
               <p className="brand-mark text-xl text-white">
                 {t.brandEn}
@@ -91,9 +93,10 @@ export default function Footer({ t, lang, contact, onNavigate, onSelectCategory,
             <p className="max-w-md text-xs sm:text-sm leading-relaxed text-[#C7D6CD]">
               {t.footerAbout}
             </p>
+            <img src="./images/atelier-services.jpg" className="h-28 w-full object-cover grayscale" alt="" loading="lazy" />
           </div>
 
-          <div className="space-y-3 md:col-span-2">
+          <div className="space-y-3">
             <h4 className="text-sm font-bold text-[#D6B36A]">
               {t.footerCols.boutique}
             </h4>
@@ -116,21 +119,16 @@ export default function Footer({ t, lang, contact, onNavigate, onSelectCategory,
             </ul>
           </div>
 
-          <div className="space-y-3 md:col-span-2">
+          <div className="space-y-3">
             <h4 className="text-sm font-bold text-[#D6B36A]">
               {t.footerCols.services}
             </h4>
             <ul className="space-y-2 text-xs text-[#DFEAE3]">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate("services")}
-                  className="inline-flex items-center gap-1 font-semibold text-[#F2B8A8] hover:text-white"
-                >
-                  <span>{t.nav.servicesPortal}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </li>
+              {printChoices.map(choice => (
+                <li key={choice.id}>
+                  <a href={`#/services/${choice.id}`}>{choice[lang]}</a>
+                </li>
+              ))}
               <li>
                 <button
                   type="button"
@@ -143,14 +141,14 @@ export default function Footer({ t, lang, contact, onNavigate, onSelectCategory,
             </ul>
           </div>
 
-          <div className="space-y-3 md:col-span-3">
+          <div className="space-y-3">
             <h4 className="text-sm font-bold text-[#D6B36A]">
               {t.footerCols.contact}
             </h4>
             <div className="space-y-2.5 text-xs text-[#DFEAE3]">
               <a
                 href={cleanTel}
-                className="flex items-center gap-2 hover:text-white font-latin-ui"
+                className="flex items-center gap-2 hover:text-white font-latin-ui rtl:justify-end"
                 dir="ltr"
               >
                 <Phone className="h-3.5 w-3.5 text-[#D6B36A]" aria-hidden="true" />
@@ -158,7 +156,7 @@ export default function Footer({ t, lang, contact, onNavigate, onSelectCategory,
               </a>
               <a
                 href={`mailto:${emailAddr}`}
-                className="flex items-center gap-2 hover:text-white font-latin-ui"
+                className="flex items-center gap-2 hover:text-white font-latin-ui rtl:justify-end"
                 dir="ltr"
               >
                 <Mail className="h-3.5 w-3.5 text-[#D6B36A]" aria-hidden="true" />

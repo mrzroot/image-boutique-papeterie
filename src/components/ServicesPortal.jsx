@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -7,7 +7,6 @@ import {
   Trash2,
   Plus,
   Minus,
-  CheckCircle2,
   ChevronDown,
   Type,
   Palette,
@@ -22,10 +21,12 @@ import {
   formatPrice,
   formatNumber,
 } from "../utils/pricing";
+import { printChoices } from "../data/printChoices";
 import Live3DPreview, { COVER_THEMES } from "./Live3DPreview";
 
 // Service cards with a preset prefill the calculator; others are information only.
 const SERVICE_PRESETS = {
+  book: { printType: "bw", size: "A5", sides: "double", paperStock: "tahrir80", binding: "perfect" },
   "bw-digital": { printType: "bw", size: "A4", sides: "double", paperStock: "tahrir80", binding: "spiral" },
   "color-laser": { printType: "color", size: "A4", sides: "double", paperStock: "glossy135", binding: "saddle" },
   "binding-thesis": { printType: "bw", size: "A4", sides: "single", paperStock: "tahrir100", binding: "hardcover" },
@@ -34,13 +35,13 @@ const SERVICE_PRESETS = {
   "corp-packaging": { printType: "color", size: "A4", sides: "single", paperStock: "kraft", binding: "hardcover" },
 };
 
-// Selected option fill: --accent-pine is remapped to the #2a6b53 fill in dark (index.css); white text is AA in both.
 const SELECTED = "border-[var(--accent-pine)] bg-[var(--accent-pine)] text-white";
 const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 
 export default function ServicesPortal({
   t,
   lang,
+  preset,
   pricingOverrides = null,
   servicesList = [],
   tieredPriceRows = [],
@@ -51,27 +52,24 @@ export default function ServicesPortal({
   const isRtl = lang === "fa";
   const BackArrow = isRtl ? ArrowRight : ArrowLeft;
 
+  const initialChoice = printChoices.find(choice => choice.id === preset);
   const [config, setConfig] = useState({
-    printType: "color",
-    size: "A4",
-    sides: "double",
-    paperStock: "tahrir100",
-    binding: "spiral",
-    pages: 48,
-    copies: 5,
+    ...SERVICE_PRESETS[initialChoice?.id || "bw-digital"],
+    pages: preset === "stickers-labels" ? 1 : 48,
+    copies: 1,
   });
-  const [coverTheme, setCoverTheme] = useState("ivory");
+  const [coverTheme, setCoverTheme] = useState(preset === "binding-thesis" ? "pine" : "ivory");
   const [customTitle, setCustomTitle] = useState("");
   const [uploadedFile, setUploadedFile] = useState(null);
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
-  const [justAdded, setJustAdded] = useState(false);
   const [countDrafts, setCountDrafts] = useState({}); // raw pages/copies text while typing
-  const toastTimer = useRef(null);
   const pct = (rate) => `${formatNumber(Math.round(rate * 100), lang)}${isRtl ? "٪" : "%"}`;
 
-  useEffect(() => () => clearTimeout(toastTimer.current), []);
 
   const quote = calculatePrintQuote(config, pricingOverrides);
+  const activePreset = printChoices.find(({ id }) =>
+    Object.entries(SERVICE_PRESETS[id]).every(([key, value]) => config[key] === value)
+  );
   const duplexDisabled =
     config.printType === "plot" || config.printType === "sticker";
 
@@ -133,14 +131,17 @@ export default function ServicesPortal({
     const typeName = t.printTypeNames[config.printType];
     const stockName = t.paperStockNames[config.paperStock];
     const bindingName = t.bindingNames[config.binding];
+    const finish = config.binding !== "none" ? COVER_THEMES.find(theme => theme.id === coverTheme) : null;
     const metaParts = [
       `${config.size}`,
       `${formatNumber(config.pages, lang)} ${lang === "fa" ? "صفحه" : "p"} × ${formatNumber(config.copies, lang)} ${
         lang === "fa" ? "نسخه" : "copies"
       }`,
+      t.sideNames[config.sides],
       stockName,
       bindingName,
-      customTitle.trim() ? customTitle.trim() : null,
+      isRtl ? finish?.labelFa : finish?.labelEn,
+      config.binding !== "none" ? customTitle.trim() : null,
       uploadedFile ? uploadedFile.name : null,
     ].filter(Boolean);
 
@@ -149,64 +150,65 @@ export default function ServicesPortal({
       kind: "service",
       spec: {
         ...config,
-        customTitle: customTitle.trim() || null,
+        cover: finish && { fa: finish.labelFa, en: finish.labelEn },
+        customTitle: config.binding !== "none" ? customTitle.trim() : null,
         fileName: uploadedFile?.name || null,
       },
       title: `${typeName} (${config.size})`,
       meta: metaParts.join(" · "),
       unitPrice: quote.total,
       qty: 1,
-      image: "./images/atelier-services.jpg",
+      image: "./images/studio.webp",
     });
-    setJustAdded(true);
-    clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setJustAdded(false), 3000);
   };
 
   return (
     <main className="paper-grain animate-page-in">
-      <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6">
-        <div className="flex items-center justify-between overflow-hidden rounded-3xl bg-[#103e38] text-white">
-          <div className="p-6 sm:px-10">
-            <button type="button" onClick={onBackToStore}
-              className="mb-3 inline-flex items-center gap-2 text-sm text-[#ffda80] hover:underline">
-              <BackArrow size={16} aria-hidden="true" />{t.backToStorefront}
-            </button>
-            <h1 className="text-2xl font-bold sm:text-3xl">{t.servicesHeroTitle}</h1>
-            <p className="mt-2 max-w-xl text-sm leading-7 text-[#dfede8]">{t.servicesHeroDesc}</p>
+      <section id="quote-calculator" className="mx-auto max-w-7xl px-4 py-7 sm:px-6">
+        <button type="button" onClick={onBackToStore}
+          className="inline-flex items-center gap-2 text-sm text-[var(--ink-sub)] hover:underline">
+          <BackArrow size={16} aria-hidden="true" />{t.nav.home}
+        </button>
+        <div className="my-5 flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-2xl font-bold sm:text-3xl">{t.calcTitle}</h1>
+          <div role="group" aria-label={isRtl ? "نمونه سفارش‌ها" : "Print presets"} className="preset-options">
+            {printChoices.map(choice => (
+              <button type="button" key={choice.id}
+                aria-pressed={activePreset?.id === choice.id}
+                onClick={() => applyServicePreset(choice.id)}>
+                {choice[lang]}
+              </button>
+            ))}
           </div>
-          <img src="./images/atelier-services.jpg" alt=""
-            className="hidden w-2/5 self-stretch rounded-ss-[8rem] object-cover md:block md:h-52" />
         </div>
-      </section>
-
-      {/* Instant Print Quote Calculator + Live 3D Bindery Preview */}
-      <section
-        id="quote-calculator"
-        className="mx-auto max-w-7xl px-4 py-8 sm:px-6"
-      >
-        <div className="mb-6">
-          <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-main)]">
-            {t.calcTitle}
-          </h2>
-        </div>
-
         <div className="grid gap-5 md:grid-cols-12 items-start">
           {/* Configurator Form */}
-          <div className="min-w-0 space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 md:col-span-7 lg:col-span-8">
+          <div className="quote-form min-w-0 space-y-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 md:col-span-7 lg:col-span-8">
+            <div className="mobile-quote md:hidden">
+              <div aria-live="polite"><span className="block text-xs">{t.orderSummary.total}</span>
+                <strong>{formatPrice(quote.total, lang)}</strong>
+              </div>
+              <button type="button" onClick={() => {
+                const summary = document.getElementById("summary");
+                summary.focus({ preventScroll: true });
+                summary.scrollIntoView({ block: "start" });
+              }}>
+                {isRtl ? "بررسی سفارش" : "Review order"} <ChevronDown size={16} />
+              </button>
+            </div>
             {/* Print Type */}
             <div>
               <span className="mb-2 block text-xs font-bold text-[var(--ink-main)]">
                 {t.calcLabels.printType}
               </span>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
                 {PRINT_TYPES.map((pt) => (
                   <button
                     key={pt.id}
                     type="button"
                     aria-pressed={config.printType === pt.id}
                     onClick={() => handlePrintTypeChange(pt.id)}
-                    className={`rounded-[3px] border px-2.5 py-2.5 text-start text-xs font-semibold transition ${
+                    className={`rounded-xl border px-2.5 py-2.5 text-start text-xs font-semibold transition ${
                       config.printType === pt.id
                         ? SELECTED
                         : "border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--ink-main)] hover:border-[var(--accent-gold)]"
@@ -218,8 +220,59 @@ export default function ServicesPortal({
               </div>
             </div>
 
+            {/* Pages & Copies Steppers */}
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { field: "pages", label: t.calcLabels.pages, max: 5000 },
+                { field: "copies", label: t.calcLabels.copies, max: 2000 },
+              ].map(({ field, label, max }) => (
+                <div key={field}>
+                  <label
+                    htmlFor={`calc-${field}`}
+                    className="mb-1.5 block text-xs font-bold text-[var(--ink-main)]"
+                  >
+                    {label}
+                  </label>
+                  <div className="flex items-center justify-between rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] p-1">
+                    <button
+                      type="button"
+                      aria-label={`${isRtl ? "کاهش" : "Decrease"}: ${label}`}
+                      onClick={() => setCount(field, max, config[field] - 1)}
+                      className="inline-flex shrink-0 h-9 w-9 items-center justify-center rounded-[2px] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[#174e43] hover:text-white"
+                    >
+                      <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                    <input
+                      id={`calc-${field}`}
+                      type="text"
+                      dir="ltr"
+                      inputMode="numeric"
+                      value={countDrafts[field] ?? config[field]}
+                      onChange={(e) => {
+                        // Keep the raw text (even empty) while typing; the quote uses the last valid count.
+                        const raw = e.target.value;
+                        if (!/^[0-9۰-۹٠-٩]*$/.test(raw)) return;
+                        setCountDrafts((d) => ({ ...d, [field]: raw }));
+                        if (raw !== "") setCount(field, max, raw);
+                      }}
+                      onBlur={() => setCountDrafts((d) => ({ ...d, [field]: undefined }))}
+                      className="tabular-nums min-w-0 w-full bg-transparent text-center text-sm font-bold text-[var(--ink-main)]"
+                    />
+                    <button
+                      type="button"
+                      aria-label={`${isRtl ? "افزایش" : "Increase"}: ${label}`}
+                      onClick={() => setCount(field, max, config[field] + 1)}
+                      className="inline-flex shrink-0 h-9 w-9 items-center justify-center rounded-[2px] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[#174e43] hover:text-white"
+                    >
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
             {/* Size & Sides */}
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
               <div>
                 <span className="mb-2 block text-xs font-bold text-[var(--ink-main)]">
                   {t.calcLabels.size}
@@ -233,7 +286,7 @@ export default function ServicesPortal({
                       onClick={() =>
                         setConfig((prev) => ({ ...prev, size: s.id }))
                       }
-                      className={`font-latin-ui rounded-[3px] border py-1.5 text-center text-xs font-bold transition ${
+                      className={`font-latin-ui rounded-xl border py-1.5 text-center text-xs font-bold transition ${
                         config.size === s.id
                           ? SELECTED
                           : "border-[var(--border-strong)] bg-[var(--bg-page)] text-[var(--ink-main)] hover:border-[var(--accent-gold)]"
@@ -259,7 +312,7 @@ export default function ServicesPortal({
                       onClick={() =>
                         setConfig((prev) => ({ ...prev, sides: side }))
                       }
-                      className={`rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition disabled:opacity-40 ${
+                      className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition disabled:opacity-40 ${
                         config.sides === side &&
                         !(duplexDisabled && side === "double")
                           ? SELECTED
@@ -274,7 +327,7 @@ export default function ServicesPortal({
             </div>
 
             {/* Paper Stock & Binding */}
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
               <div>
                 <label
                   htmlFor="calc-paper-stock"
@@ -291,7 +344,7 @@ export default function ServicesPortal({
                       paperStock: e.target.value,
                     }))
                   }
-                  className="w-full rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-2 text-xs sm:text-sm font-medium text-[var(--ink-main)]"
+                  className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-2 text-xs sm:text-sm font-medium text-[var(--ink-main)]"
                 >
                   {PAPER_STOCKS.map((st) => (
                     <option key={st.id} value={st.id} className="bg-[var(--bg-surface)] text-[var(--ink-main)]">
@@ -320,7 +373,7 @@ export default function ServicesPortal({
                     }));
                     if (nextBinding === "hardcover") setCoverTheme("pine");
                   }}
-                  className="w-full rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-2 text-xs sm:text-sm font-medium text-[var(--ink-main)] disabled:opacity-50"
+                  className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-2 text-xs sm:text-sm font-medium text-[var(--ink-main)] disabled:opacity-50"
                 >
                   {BINDING_OPTIONS.map((b) => (
                     <option key={b.id} value={b.id} className="bg-[var(--bg-surface)] text-[var(--ink-main)]">
@@ -331,117 +384,67 @@ export default function ServicesPortal({
               </div>
             </div>
 
-            {/* Cover Color Theme Picker */}
-            <div>
-              <span className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[var(--ink-main)]">
-                <Palette className="h-3.5 w-3.5 text-[var(--accent-gold)]" aria-hidden="true" />
-                <span>{t.calcLabels.coverThemeLabel}</span>
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {COVER_THEMES.map((theme) => {
-                  const selected = coverTheme === theme.id;
-                  return (
-                    <button
-                      key={theme.id}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => setCoverTheme(theme.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1 text-xs font-semibold transition ${
-                        selected
-                          ? SELECTED
-                          : "border-[var(--border-strong)] bg-[var(--bg-page)] text-[var(--ink-main)] hover:border-[var(--accent-gold)]"
-                      }`}
-                    >
-                      <span
-                        className="h-3 w-3 rounded-full border border-[var(--border-strong)]"
-                        style={{ backgroundColor: theme.bg }}
-                      />
-                      <span>{lang === "fa" ? theme.labelFa : theme.labelEn}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Pages & Copies Steppers */}
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                { field: "pages", label: t.calcLabels.pages, max: 5000 },
-                { field: "copies", label: t.calcLabels.copies, max: 2000 },
-              ].map(({ field, label, max }) => (
-                <div key={field}>
-                  <label
-                    htmlFor={`calc-${field}`}
-                    className="mb-1.5 block text-xs font-bold text-[var(--ink-main)]"
-                  >
-                    {label}
-                  </label>
-                  <div className="flex items-center justify-between rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-page)] p-1">
-                    <button
-                      type="button"
-                      aria-label={`${isRtl ? "کاهش" : "Decrease"}: ${label}`}
-                      onClick={() => setCount(field, max, config[field] - 1)}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[#2a6b53] hover:text-white"
-                    >
-                      <Minus className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                    <input
-                      id={`calc-${field}`}
-                      type="number"
-                      min={1}
-                      max={max}
-                      step={1}
-                      inputMode="numeric"
-                      value={countDrafts[field] ?? config[field]}
-                      onChange={(e) => {
-                        // Keep the raw text (even empty) while typing; the quote uses the last valid count.
-                        const raw = e.target.value;
-                        setCountDrafts((d) => ({ ...d, [field]: raw }));
-                        if (raw !== "") setCount(field, max, raw);
-                      }}
-                      onBlur={() => setCountDrafts((d) => ({ ...d, [field]: undefined }))}
-                      className="tabular-nums w-20 bg-transparent text-center text-sm font-bold text-[var(--ink-main)]"
-                    />
-                    <button
-                      type="button"
-                      aria-label={`${isRtl ? "افزایش" : "Increase"}: ${label}`}
-                      onClick={() => setCount(field, max, config[field] + 1)}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[#2a6b53] hover:text-white"
-                    >
-                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
+            {config.binding !== "none" && <>
+              {/* Cover Color Theme Picker */}
+              <div>
+                <span className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[var(--ink-main)]">
+                  <Palette className="h-3.5 w-3.5 text-[var(--accent-gold)]" aria-hidden="true" />
+                  <span>{t.calcLabels.coverThemeLabel}</span>
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {COVER_THEMES.map((theme) => {
+                    const selected = coverTheme === theme.id;
+                    return (
+                      <button
+                        key={theme.id}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => setCoverTheme(theme.id)}
+                        className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold transition ${
+                          selected
+                            ? SELECTED
+                            : "border-[var(--border-strong)] bg-[var(--bg-page)] text-[var(--ink-main)] hover:border-[var(--accent-gold)]"
+                        }`}
+                      >
+                        <span
+                          className="h-3 w-3 rounded-full border border-[var(--border-strong)]"
+                          style={{ backgroundColor: theme.bg }}
+                        />
+                        <span>{lang === "fa" ? theme.labelFa : theme.labelEn}</span>
+                      </button>
+                    );
+                  })}
                 </div>
-              ))}
-            </div>
+              </div>
 
-            {/* Custom Foil / Cover Title Live Input */}
-            <div>
-              <label
-                htmlFor="calc-monogram"
-                className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[var(--ink-main)]"
-              >
-                <Type className="h-3.5 w-3.5 text-[var(--accent-gold)]" aria-hidden="true" />
-                <span>{t.calcLabels.monogramTitle}</span>
-              </label>
-              <input
-                id="calc-monogram"
-                type="text"
-                maxLength={42}
-                value={customTitle}
-                onChange={(e) => setCustomTitle(e.target.value)}
-                placeholder={t.calcLabels.monogramPlaceholder}
-                className="w-full rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-page)] px-3.5 py-2 text-xs sm:text-sm text-[var(--ink-main)] placeholder:text-[var(--ink-sub)]"
-              />
-            </div>
+              {/* Custom Foil / Cover Title Live Input */}
+              <div>
+                <label
+                  htmlFor="calc-monogram"
+                  className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[var(--ink-main)]"
+                >
+                  <Type className="h-3.5 w-3.5 text-[var(--accent-gold)]" aria-hidden="true" />
+                  <span>{t.calcLabels.monogramTitle}</span>
+                </label>
+                <input
+                  id="calc-monogram"
+                  type="text"
+                  maxLength={42}
+                  value={customTitle}
+                  onChange={(e) => setCustomTitle(e.target.value)}
+                  placeholder={t.calcLabels.monogramPlaceholder}
+                  className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] px-3.5 py-2 text-xs sm:text-sm text-[var(--ink-main)] placeholder:text-[var(--ink-sub)]"
+                />
+              </div>
 
+            </>}
             {/* File Attachment Dropzone */}
             <div>
               <span className="mb-1.5 block text-xs font-bold text-[var(--ink-main)]">
                 {t.calcLabels.uploadTitle}
               </span>
               {uploadedFile ? (
-                <div className="flex items-center justify-between gap-3 rounded-[3px] border border-[var(--accent-pine)]/40 bg-[var(--bg-soft)] px-3.5 py-2.5">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--accent-pine)]/40 bg-[var(--bg-soft)] px-3.5 py-2.5">
                   <div className="flex items-center gap-3 min-w-0">
                     {uploadedFile.previewUrl ? (
                       <img
@@ -466,7 +469,7 @@ export default function ServicesPortal({
                   <button
                     type="button"
                     onClick={() => setUploadedFile(null)}
-                    className="inline-flex items-center gap-1 rounded-[3px] border border-[var(--accent-crimson)]/40 px-2.5 py-1 text-xs font-semibold text-[var(--accent-crimson)] hover:bg-[var(--accent-crimson)] hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-xl border border-[var(--accent-crimson)]/40 px-2.5 py-1 text-xs font-semibold text-[var(--accent-crimson)] hover:bg-[var(--accent-crimson)] hover:text-white"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t.calcLabels.removeFile}</span>
@@ -493,14 +496,31 @@ export default function ServicesPortal({
           </div>
 
           {/* Sticky Dark Order Summary + Live Bindery 3D Preview */}
-          <aside className="min-w-0 rounded-[4px] border border-[#C8A258]/40 bg-[#123126] p-4 sm:p-5 text-[#FAF6EE] md:col-span-5 lg:col-span-4 md:sticky md:top-[96px] md:max-h-[calc(100vh-112px)] md:overflow-y-auto space-y-3">
-            <h3 className="text-lg font-bold text-white">
+          <aside tabIndex={-1} id="summary" className="min-w-0 rounded-2xl bg-[#172822] p-4 sm:p-5 text-white md:col-span-5 lg:col-span-4 md:sticky md:top-[148px] md:max-h-[calc(100dvh-164px)] md:overflow-y-auto space-y-4">
+            <h2 className="text-lg font-bold text-white">
               {t.orderSummary.title}
-            </h3>
+            </h2>
+
+            <div aria-live="polite">
+              <p className="text-xs text-[#f4efe4]">
+                {t.orderSummary.total}
+              </p>
+              <p className="tabular-nums mt-0.5 text-2xl font-bold text-white">
+                {formatPrice(quote.total, lang)}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleAddToBag}
+              className="w-full rounded-xl bg-[#174e43] px-4 py-3 text-xs sm:text-sm font-bold text-white transition hover:opacity-90"
+            >
+              {t.orderSummary.addJobBtn}
+            </button>
 
             <Live3DPreview
               config={config}
-              customTitle={customTitle}
+              customTitle={config.binding !== "none" ? customTitle : ""}
               coverTheme={coverTheme}
               uploadedPreviewUrl={uploadedFile?.previewUrl}
               lang={lang}
@@ -508,19 +528,19 @@ export default function ServicesPortal({
             />
 
             <div className="space-y-1.5 border-y border-white/15 py-2.5 text-xs">
-              <div className="flex justify-between text-[#D0D9D3]">
+              <div className="flex justify-between text-[#f4efe4]">
                 <span>{t.orderSummary.impressions}</span>
                 <span className="tabular-nums font-bold text-white">
                   {formatNumber(quote.totalImpressions, lang)}
                 </span>
               </div>
-              <div className="flex justify-between text-[#D0D9D3]">
+              <div className="flex justify-between text-[#f4efe4]">
                 <span>{t.orderSummary.sheets}</span>
                 <span className="tabular-nums font-bold text-white">
                   {formatNumber(quote.totalSheets, lang)}
                 </span>
               </div>
-              <div className="flex justify-between text-[#D0D9D3]">
+              <div className="flex justify-between text-[#f4efe4]">
                 <span>{t.orderSummary.perCopy}</span>
                 <span className="tabular-nums font-bold text-white">
                   {formatPrice(quote.perCopy, lang)}
@@ -535,9 +555,9 @@ export default function ServicesPortal({
                   </span>
                 </div>
               )}
-              <div className="flex justify-between text-[#D0D9D3]">
+              <div className="flex justify-between text-[#f4efe4]">
                 <span>{t.orderSummary.turnaround}</span>
-                <span className="tabular-nums font-semibold text-[#E7D19F]">
+                <span className="tabular-nums font-semibold text-[#f1d597]">
                   {t.orderSummary.approxPrefix}{" "}
                   {formatNumber(quote.turnaroundHours, lang)} {t.orderSummary.hours}
                 </span>
@@ -545,8 +565,8 @@ export default function ServicesPortal({
             </div>
 
             {quote.nextTier && (
-              <div className="rounded-[3px] bg-white/10 px-3 py-2 text-xs space-y-1">
-                <div className="flex justify-between gap-3 text-[#E7D19F]">
+              <div className="rounded-xl bg-white/10 px-3 py-2 text-xs space-y-1">
+                <div className="flex justify-between gap-3 text-[#f1d597]">
                   <span>
                     {t.orderSummary.nextTierHint
                       ? `${t.orderSummary.nextTierHint} ${pct(quote.nextTier.rate)}`
@@ -561,7 +581,7 @@ export default function ServicesPortal({
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-white/15">
                   <div
-                    className="h-full bg-[#E7D19F] transition-all duration-300"
+                    className="h-full bg-[#f1d597] transition-all duration-300"
                     style={{
                       width: `${Math.min(
                         100,
@@ -576,33 +596,6 @@ export default function ServicesPortal({
               </div>
             )}
 
-            <div>
-              <p className="text-xs text-[#D0D9D3]">
-                {t.orderSummary.total}
-              </p>
-              <p className="tabular-nums mt-0.5 text-2xl font-bold text-white">
-                {formatPrice(quote.total, lang)}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleAddToBag}
-              className="w-full rounded-[3px] bg-[var(--accent-crimson)] px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition hover:opacity-90"
-            >
-              {t.orderSummary.addJobBtn}
-            </button>
-
-            {justAdded && (
-              <div
-                role="status"
-                aria-live="polite"
-                className="flex items-center gap-2 rounded-[3px] bg-[#183E30] border border-white/20 px-3 py-2 text-xs font-medium text-white"
-              >
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#9BD4B8]" aria-hidden="true" />
-                <span>{t.orderSummary.jobAddedToast}</span>
-              </div>
-            )}
           </aside>
         </div>
       </section>
@@ -719,7 +712,7 @@ export default function ServicesPortal({
         </div>
 
         {/* Corporate & Atelier Specs Band */}
-        <div className="rounded-[4px] border border-[#C8A258]/35 bg-[#123126] p-7 sm:p-10 text-[#FAF6EE]">
+        <div className="rounded-2xl bg-[#172822] p-7 sm:p-10 text-[#FAF6EE]">
           <div className="grid gap-8 lg:grid-cols-12 items-center">
             <div className="space-y-3 lg:col-span-6">
               <h3 className="text-2xl font-bold text-white">
@@ -733,7 +726,7 @@ export default function ServicesPortal({
               {t.kpis.map((kpi, idx) => (
                 <div
                   key={idx}
-                  className="rounded-[3px] border border-white/15 bg-white/10 p-4 text-center"
+                  className="rounded-xl border border-white/15 bg-white/10 p-4 text-center"
                 >
                   <p className="tabular-nums text-lg sm:text-xl font-bold text-white">
                     {kpi.value}
@@ -749,7 +742,7 @@ export default function ServicesPortal({
       </section>
 
       {/* Services FAQ Accordion */}
-      <section className="mx-auto max-w-4xl px-4 pb-16 pt-4 sm:px-6">
+      <section id="faq" className="mx-auto max-w-4xl px-4 pb-16 pt-4 sm:px-6">
         <h2 className="mb-6 text-center text-2xl font-bold text-[var(--ink-main)]">
           {t.faqTitle}
         </h2>

@@ -60,8 +60,10 @@ function resolveBagDisplay(item, lang, t, products = [], bundles = []) {
     const parts = [
       s.size,
       `${formatNumber(s.pages, lang)} ${lang === "fa" ? "صفحه" : "p"} × ${formatNumber(s.copies, lang)} ${lang === "fa" ? "نسخه" : "copies"}`,
+      t.sideNames[s.sides],
       stockName,
       bindingName,
+      s.cover?.[lang],
       s.customTitle ? s.customTitle : null,
       s.fileName ? s.fileName : null,
     ].filter(Boolean);

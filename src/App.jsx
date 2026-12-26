@@ -35,7 +35,7 @@ function viewFromHash() {
   const h = window.location.hash;
   if (productIdFromHash()) return "product";
   if (h === "#/shop") return "shop";
-  if (h === "#/services") return "services";
+  if (h === "#/services" || h.startsWith("#/services/")) return "services";
   if (h === "#/admin") return "admin";
   return "store";
 }
@@ -49,6 +49,7 @@ export default function App() {
   });
   const [theme, setTheme] = useState(() => readStorage("ib_theme", "light"));
   const [view, setView] = useState(viewFromHash);
+  const [preset, setPreset] = useState(() => window.location.hash.split("/")[2]);
   const [productRoute, setProductRoute] = useState(() => ({ id: productIdFromHash(), variantIdx: 0 }));
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -229,6 +230,7 @@ export default function App() {
         return;
       }
       setView(viewFromHash());
+      setPreset(window.location.hash.split("/")[2]);
       const id = productIdFromHash();
       if (id) setProductRoute((prev) => (prev.id === id ? prev : { id, variantIdx: 0 }));
     };
@@ -237,8 +239,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [view]);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [view, preset]);
 
   const toastTimer = useRef(null);
   const showToast = useCallback((msg) => {
@@ -254,6 +256,11 @@ export default function App() {
       targetView = "shop";
       scrollId = null;
     }
+    if (targetView === "services" && viewFromHash() === "services") {
+      if (scrollId) document.getElementById(scrollId)?.scrollIntoView();
+      else window.scrollTo({ top: 0 });
+      return;
+    }
     const nextHash =
       targetView === "shop"
         ? "#/shop"
@@ -265,6 +272,7 @@ export default function App() {
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, "", nextHash);
     }
+    setPreset(null);
     setView(targetView);
     setTimeout(() => {
       if (scrollId) {
@@ -329,7 +337,7 @@ export default function App() {
 
   const handleAddServiceJob = (job) => {
     setBagItems((prev) => [...prev, job]);
-    showToast(t.orderSummary.jobAddedToast);
+    setBagOpen(true);
   };
 
   const handleAddBundle = (bundle) => {
@@ -398,6 +406,12 @@ export default function App() {
     setBagItems((prev) => prev.filter((item) => item.key !== key));
   };
 
+  const openCategory = (category) => {
+    setSearchQuery("");
+    setWishlistOnly(false);
+    setSelectedCategory(category);
+  };
+
   const totalBagCount = bagItems.reduce((acc, item) => acc + item.qty, 0);
 
   return (
@@ -412,7 +426,7 @@ export default function App() {
         onToggleLang={() => setLang((prev) => (prev === "fa" ? "en" : "fa"))}
         view={view}
         onNavigate={handleNavigate}
-        onSelectCategory={setSelectedCategory}
+        onSelectCategory={openCategory}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         cartCount={totalBagCount}
@@ -422,7 +436,6 @@ export default function App() {
         wishlistOnly={wishlistOnly}
         onQuickView={handleOpenQuickView}
         products={cmsContent.products}
-        announcement={cmsContent.announcement?.[lang]}
         contactPhone={cmsContent.contact?.phone}
         hasLocalDraft={hasLocalDraft}
       />
@@ -441,7 +454,7 @@ export default function App() {
             valueStrip={cmsContent.valueStrip}
             story={cmsContent.story}
             selectedCategory={selectedCategory}
-            onSelectCategory={setSelectedCategory}
+            onSelectCategory={view === "shop" ? setSelectedCategory : openCategory}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             wishlist={wishlist}
@@ -473,6 +486,8 @@ export default function App() {
           />
         ) : view === "services" ? (
           <ServicesPortal
+            key={preset}
+            preset={preset}
             t={t}
             lang={lang}
             pricingOverrides={cmsContent.pricing}
@@ -513,8 +528,9 @@ export default function App() {
           t={t}
           lang={lang}
           contact={cmsContent.contact}
+          announcement={cmsContent.announcement?.[lang]}
           onNavigate={handleNavigate}
-          onSelectCategory={setSelectedCategory}
+          onSelectCategory={openCategory}
         />
       )}
 
@@ -537,7 +553,7 @@ export default function App() {
 
         <button
           type="button"
-          onClick={() => handleNavigate("shop")}
+          onClick={() => { openCategory("all"); handleNavigate("shop"); }}
           aria-current={view === "shop" ? "page" : undefined}
           className={`flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-xs font-semibold ${
             view === "shop" ? "text-[var(--accent-pine)] font-bold" : "text-[var(--ink-sub)]"

@@ -55,6 +55,9 @@ export function getVolumeDiscountRate(totalImpressions) {
 
 // Whole number in [1, max]; decimals floor, junk becomes 1.
 export function clampCount(value, max) {
+  if (typeof value === "string") {
+    value = value.replace(/[۰-۹٠-٩]/g, digit => "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩".indexOf(digit) % 10);
+  }
   return Math.max(1, Math.min(max, Math.floor(Number(value)) || 1));
 }
 

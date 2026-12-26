@@ -8,7 +8,7 @@
     themeDark: "تم مشکی",
     nav: {
       home: "صفحه اصلی",
-      collections: "محصولات فروشگاه",
+      collections: "فروشگاه",
       newArrivals: "محبوب‌ترین‌ها",
       story: "درباره بوتیک",
       servicesPortal: "چاپ و صحافی",
@@ -49,9 +49,9 @@
     },
     heroSlides: [
       {
-        eyebrow: "دفتر فنی ایمیج بوتیک",
-        title: "چاپ کتاب، جزوه و پایان‌نامه",
-        desc: "تعداد صفحه‌ها، نوع کاغذ و صحافی را انتخاب کنید و هزینهٔ چاپ را همان لحظه ببینید.",
+        eyebrow: "نوشت‌افزار ایمیج بوتیک",
+        title: "دفتر و کاغذ برای هر روز",
+        desc: "دفترهای کتان، کاغذهای طرح‌دار و قلم‌های منتخب را ببینید.",
         ctaPrimary: "فروشگاه",
         badge: "کلکسیون ۱۴۰۵",
         image: "./images/hero-boutique.jpg",
@@ -90,7 +90,7 @@
         desc: "مجموعه‌ای از برندها و ابزارهای برگزیده تحریر و هنرهای کاغذی",
       },
     ],
-    favoritesTitle: "برگزیده‌های مشتریان در ویترین فروشگاه",
+    favoritesTitle: "محبوب‌ترین‌ها",
     favoritesSubtitle: "پرفروش‌ترین محصولات آماده ارسال در ایمیج بوتیک",
     bundles: {
       title: "ست‌های دست‌چین بوتیک با ۱۵٪ تخفیف پکیج",
@@ -153,7 +153,7 @@
       packaging: "باکس و بسته‌بندی",
       printmaking: "ابزار چاپ دستی",
     },
-    catalogTitle: "منتخب ویترین ایمیج بوتیک",
+    catalogTitle: "فروشگاه نوشت‌افزار",
     sortOptions: {
       featured: "پیشنهاد بوتیک",
       priceAsc: "ارزان‌ترین",
@@ -169,7 +169,7 @@
     quickView: "مشاهده سریع",
     noProductsFound: "محصولی با این فیلتر یافت نشد. فیلترها را پاک کنید.",
     clearFilters: "نمایش همه محصولات",
-    storyTitle: "جایی که بوتیک کاغذِ پاریس و فلورانس با دقتِ چاپ‌خانه تلاقی می‌کند",
+    storyTitle: "درباره ایمیج بوتیک",
     storyBody:
       "ایمیج بوتیک (La Boutique Papeterie) تنها یک فروشگاه لوازم‌التحریر نیست؛ پناهگاهی برای دوست‌داران بافت کاغذ، بوی مرکب، هدیه‌دادنِ باسلیقه و پروژه‌های خلاقانه است. علاوه بر ویترین آماده محصولات کلکسیونی، آتلیه خدمات چاپ و صحافی ما آماده اجرای دقیق ایده‌های چاپی و بسته‌بندی برند شماست.",
     gatewayTitle: "نیاز به چاپ اختصاصی، صحافی پایان‌نامه یا بسته‌بندی برند دارید؟",
@@ -195,7 +195,7 @@
       binding: "نوع صحافی و تکمیل",
       pages: "تعداد صفحات فایل",
       copies: "تعداد نسخه / جلد",
-      uploadTitle: "آپلود فایل چاپی (اختیاری برای برآورد و ثبت)",
+      uploadTitle: "نام فایل چاپی (اختیاری)",
       uploadHint:
         "PDF، PNG، JPG، AI یا ZIP؛ فقط نام فایل در سفارش ثبت می‌شود و خود فایل را بعد از ثبت برای بوتیک بفرستید",
       chooseFile: "انتخاب فایل از سیستم",
@@ -238,7 +238,7 @@
       hardcover: "جلد سخت کتان + طلاکوب",
     },
     orderSummary: {
-      title: "پیش‌فاکتور زنده سفارش چاپ",
+      title: "خلاصه سفارش چاپ",
       impressions: "تعداد کل صفحات چاپی",
       sheets: "تعداد برگ مصرفی",
       perCopy: "قیمت تمام‌شده هر نسخه",
@@ -342,13 +342,13 @@
     announcement:
       "Complimentary delivery on orders over 2.5M Toman · Official Stationery Boutique",
     themeLight: "Light",
-    themeDark: "Obsidian",
+    themeDark: "Dark",
     nav: {
       home: "Home",
-      collections: "Our Products",
+      collections: "Shop",
       newArrivals: "Favorites",
       story: "Our Craft",
-      servicesPortal: "Services Portal",
+      servicesPortal: "Print services",
     },
     searchPlaceholder: "Search boutique stationery (e.g. Florentine, Pen, Journal...)",
     searchTags: ["Florentine", "Fountain Pen", "Journal", "Washi", "Gift Box"],
@@ -386,9 +386,9 @@
     },
     heroSlides: [
       {
-        eyebrow: "Image Boutique Print Studio",
-        title: "Books, handouts & thesis printing",
-        desc: "Choose your page count, paper and binding for an instant print estimate.",
+        eyebrow: "Image Boutique Stationery",
+        title: "For your writing desk",
+        desc: "Explore linen journals, patterned paper and pens.",
         ctaPrimary: "Shop stationery",
         badge: "Autumn Collection",
         image: "./images/hero-boutique.jpg",
@@ -508,7 +508,7 @@
     clearFilters: "Reset Filters",
     storyTitle: "Where Parisian & Florentine Paper Craft Meets Precision Printing",
     storyBody:
-      "Image Boutique (La Boutique Papeterie) is both an aesthetic haven for paper lovers and a full-spectrum bespoke print atelier. Browse ready-to-ship European stationery in our storefront, or enter our dedicated Services Portal whenever you need calibrated digital printing, bookbinding, or foil-stamped brand packaging.",
+      "Image Boutique (La Boutique Papeterie) is both an aesthetic haven for paper lovers and a full-spectrum bespoke print atelier. Browse ready-to-ship European stationery in our storefront, or enter our print studio whenever you need calibrated digital printing, bookbinding, or foil-stamped brand packaging.",
     gatewayTitle: "Looking for Custom Printing, Bookbinding or Branded Packaging?",
     gatewayDesc:
       "Enter our dedicated Print Atelier for live tiered quote calculation, digital color & B&W press, architectural plotting, hardcover thesis binding, and custom die-cut stickers.",
@@ -523,7 +523,7 @@
       { title: "Up to 30% Tiered Savings", sub: "Automatic volume discounts" },
       { title: "Calibrated Quality Check", sub: "Pre-press inspection on every file" },
     ],
-    calcTitle: "Configure & Price Your Custom Print Job",
+    calcTitle: "Print calculator",
     calcLabels: {
       printType: "Print Mode",
       size: "Sheet Size",
@@ -532,7 +532,7 @@
       binding: "Binding & Finishing",
       pages: "Pages in File",
       copies: "Copies / Books",
-      uploadTitle: "Attach Print Artwork (Optional for Instant Quote)",
+      uploadTitle: "Print file name (optional)",
       uploadHint:
         "PDF, PNG, JPG, AI or ZIP. Only the file name is recorded with the order; send the file itself to the shop after ordering",
       chooseFile: "Select File",

@@ -53,6 +53,8 @@ assert.equal(overridden.total, Math.round((100 * 3000 + 100 * 500) * 0.9));
 const fractional = calculatePrintQuote({ printType: "bw", sides: "single", binding: "none", pages: 2.5, copies: 0.4 });
 assert.equal(fractional.totalImpressions, 2);
 assert.equal(clampCount("", 5000), 1);
+assert.equal(clampCount("۱۲۳", 5000), 123);
+assert.equal(clampCount("٣٠٠٠", 2000), 2000);
 assert.equal(clampCount(9999, 5000), 5000);
 
 // An override missing a print type id keeps that type's default rate (not colour)

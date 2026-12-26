@@ -7,7 +7,7 @@ import {
   Heart,
   SlidersHorizontal,
   ShoppingBag,
-  Printer,
+  X,
 } from "lucide-react";
 import { CATEGORIES } from "../data/catalog";
 import { formatPrice, formatNumber } from "../utils/pricing";
@@ -15,6 +15,7 @@ import ProductCard from "./ProductCard";
 import { CategoryIndex, ProductRail, GalleryMosaic, AtelierIntro, TrustSection } from "./StorefrontSections";
 import BoutiqueExtras from "./BoutiqueExtras";
 import MaterialSampler from "./MaterialSampler";
+import { printChoices } from "../data/printChoices";
 
 export default function BoutiqueStorefront({
   t,
@@ -114,20 +115,30 @@ export default function BoutiqueStorefront({
       <main className="paper-grain animate-page-in">
       <section
         id="catalog"
-        className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6"
+        className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6"
       >
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-[var(--ink-main)]">
               {t.catalogTitle}
             </h1>
+            <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-[var(--ink-sub)]">
+              <span aria-live="polite">{formatNumber(filteredProducts.length, lang)} {isRtl ? "محصول" : "products"}</span>
+              {normalizedQuery && (
+                <button type="button" onClick={() => onSearchChange("")}
+                  aria-label={isRtl ? "پاک کردن جستجو" : "Clear search"}
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-soft)] px-4 py-2">
+                  <span className="max-w-44 truncate">{searchQuery}</span><X size={16} />
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={onToggleWishlistOnly}
-              className={`inline-flex h-10 items-center gap-1.5 rounded-[3px] border px-3.5 text-xs font-semibold transition ${
+              className={`inline-flex h-10 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition ${
                 wishlistOnly
                   ? "border-[var(--accent-crimson)] bg-[var(--accent-crimson)] text-white"
                   : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:border-[var(--accent-gold)]"
@@ -140,7 +151,7 @@ export default function BoutiqueStorefront({
               <span>{t.wishlist}</span>
             </button>
 
-            <div className="inline-flex h-10 items-center gap-2 rounded-[3px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 text-xs">
+            <div className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 text-xs">
               <SlidersHorizontal className="h-3.5 w-3.5 text-[var(--ink-sub)]" aria-hidden="true" />
               <label htmlFor="catalog-sort" className="sr-only">
                 {isRtl ? "مرتب‌سازی" : "Sort"}
@@ -160,10 +171,10 @@ export default function BoutiqueStorefront({
           </div>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-12">
-          {/* Category Sidebar */}
-          <aside className="min-w-0 md:col-span-3">
-            <div className="flex gap-2 overflow-x-auto pb-2 md:flex-col md:sticky md:top-28 md:pb-0">
+        <div className="grid gap-8">
+          {/* Collection filters */}
+          <aside className="min-w-0">
+            <div className="flex gap-3 overflow-x-auto pb-2 lg:flex-wrap lg:justify-center">
               {CATEGORIES.map((cat) => {
                 const isSelected = selectedCategory === cat.id;
                 return (
@@ -172,7 +183,7 @@ export default function BoutiqueStorefront({
                     type="button"
                     onClick={() => onSelectCategory(cat.id)}
                     aria-pressed={isSelected}
-                    className={`flex shrink-0 items-center justify-between gap-3 border-b-2 px-1 py-3 text-sm transition md:border-b md:py-3.5 ${
+                    className={`flex shrink-0 items-center justify-between gap-3 border-b-2 px-1 py-3 text-sm transition md:border-b md:py-3.5 lg:text-[13px] ${
                       isSelected
                         ? "border-[var(--accent-pine)] font-semibold text-[var(--accent-pine)]"
                         : "border-[var(--border-subtle)] text-[var(--ink-body)] hover:text-[var(--accent-pine)]"
@@ -191,7 +202,7 @@ export default function BoutiqueStorefront({
           </aside>
 
           {/* Product Grid */}
-          <div className="min-w-0 md:col-span-9">
+          <div className="min-w-0">
             {filteredProducts.length === 0 ? (
               <div className="flex flex-col items-center justify-center rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-12 text-center space-y-4">
                 <p className="text-sm text-[var(--ink-sub)]">
@@ -204,13 +215,13 @@ export default function BoutiqueStorefront({
                     onSearchChange?.("");
                     if (wishlistOnly) onToggleWishlistOnly();
                   }}
-                  className="rounded-[3px] bg-[var(--accent-pine)] px-5 py-2.5 text-xs font-semibold text-white"
+                  className="rounded-xl bg-[var(--accent-pine)] px-5 py-2.5 text-xs font-semibold text-white"
                 >
                   {t.clearFilters}
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 xl:grid-cols-3">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 md:grid-cols-3">
                 {filteredProducts.map((product) => (
                   <ProductCard key={product.id} product={product} {...cardProps} isWished={wishlist.includes(product.id)} />
                 ))}
@@ -219,61 +230,7 @@ export default function BoutiqueStorefront({
           </div>
         </div>
       </section>
-      </main>
-    );
-  }
-
-  return (
-    <main className="paper-grain animate-page-in">
-      <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 sm:pt-8">
-        <div className="print-cover">
-          <div className="cover-copy">
-            <div aria-live="polite">
-              <p className="flex items-center gap-3 text-sm font-bold text-[#ffda80]">
-                <span className="h-px w-9 bg-current" />{activeSlide.eyebrow}
-              </p>
-              <h1>{activeSlide.title}</h1>
-              <p className="max-w-md text-sm leading-8 text-[#dfede8] lg:text-base">{activeSlide.desc}</p>
-            </div>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <button type="button" onClick={onEnterServices} className="inline-flex items-center gap-2 rounded-full bg-[#ffda80] px-5 py-3 text-sm font-bold text-[#102f2c] hover:bg-[#ffe5a8]">
-                <Printer size={18} aria-hidden="true" />
-                {isRtl ? "سفارش چاپ" : "Start a print order"}
-              </button>
-              <a href="#/shop" onClick={() => onSelectCategory(slideCategory)}
-                className="inline-flex items-center gap-2 rounded-full border border-white/50 px-4 py-3 text-sm font-semibold hover:bg-white/10">
-                {activeSlide.ctaPrimary}<ArrowForward size={16} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-          <div className="cover-photo">
-            <img key={activeSlide.image} src={activeSlide.image} alt={activeSlide.title}
-              fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
-            {slides.length > 1 && (
-              <div className="absolute bottom-4 end-4 flex items-center gap-2 rounded-full bg-[#102f2c]/90 p-1 text-sm text-white">
-                <button type="button" onClick={() => setSlideIdx((safeSlideIdx + slides.length - 1) % slides.length)}
-                  aria-label={isRtl ? "تصویر قبلی" : "Previous slide"} className="rounded-full p-2.5 hover:bg-white/20">
-                  <PrevIcon size={18} />
-                </button>
-                <span dir="ltr">{formatNumber(safeSlideIdx + 1, lang)} / {formatNumber(slides.length, lang)}</span>
-                <button type="button" onClick={() => setSlideIdx((safeSlideIdx + 1) % slides.length)}
-                  aria-label={isRtl ? "تصویر بعدی" : "Next slide"} className="rounded-full p-2.5 hover:bg-white/20">
-                  <NextIcon size={18} />
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Category index */}
-      <CategoryIndex t={t} lang={lang} counts={countByCategory} onSelectCategory={onSelectCategory} />
-
       <MaterialSampler products={visibleProducts} lang={lang} onOpenProduct={onOpenProduct} />
-
-      {/* 3. Bestsellers & new arrivals */}
-      <ProductRail id="favorites" title={t.favoritesTitle} subtitle={t.favoritesSubtitle} products={favorites} cardProps={cardProps} />
-      <ProductRail id="new-arrivals" tone="surface" title={t.newArrivals.title} subtitle={t.newArrivals.subtitle} products={newArrivals} cardProps={cardProps} columns={newArrivals.length === 3 ? 3 : 4} />
 
       {/* 5. Interactive "Shop the Desk" Editorial Lookbook Band */}
       {t.lookbook && activePinProduct && (
@@ -295,9 +252,9 @@ export default function BoutiqueStorefront({
                       key={pin.id}
                       type="button"
                       onClick={() => setActivePinIdx(idx)}
-                      className={`rounded-[3px] px-3 py-1.5 text-xs font-bold transition ${
+                      className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                         activePinIdx === idx
-                          ? "bg-[var(--accent-deep)] text-[#E7D19F] border border-[var(--accent-gold)]/45"
+                          ? "bg-[var(--accent-deep)] text-white border border-[var(--accent-gold)]/45"
                           : "bg-[var(--bg-soft)] text-[var(--ink-sub)] border border-[var(--border-subtle)] hover:text-[var(--ink-main)]"
                       }`}
                     >
@@ -363,7 +320,7 @@ export default function BoutiqueStorefront({
                       type="button"
                       onClick={() => onQuickView(activePinProduct, 0)}
                       aria-label={pinLoc.title}
-                      className="block w-full overflow-hidden rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+                      className="block w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
                     >
                       <img
                         src={activePinProduct.image}
@@ -408,9 +365,9 @@ export default function BoutiqueStorefront({
                       type="button"
                       onClick={() => onAddToBag(activePinProduct, 0, 1)}
                       disabled={activePinProduct.inStock === false}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-[3px] bg-[var(--accent-deep)] border border-[var(--accent-gold)]/40 py-3 text-xs sm:text-sm font-semibold text-[#FAF6EE] transition hover:bg-[var(--accent-pine)]"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-deep)] border border-[var(--accent-gold)]/40 py-3 text-xs sm:text-sm font-semibold text-[#FAF6EE] transition hover:bg-[var(--accent-pine)]"
                     >
-                      <ShoppingBag className="h-4 w-4 text-[#E7D19F]" aria-hidden="true" />
+                      <ShoppingBag className="h-4 w-4 text-white" aria-hidden="true" />
                       <span>{t.addToBag}</span>
                     </button>
                   </div>
@@ -420,6 +377,95 @@ export default function BoutiqueStorefront({
           </div>
         </section>
       )}
+
+      </main>
+    );
+  }
+
+  return (
+    <main className="paper-grain animate-page-in">
+      <section className="studio-hero">
+        <picture>
+          <source media="(max-width: 680px)" srcSet="./images/atelier-phone.webp" />
+          <img src="./images/atelier-wide.webp" alt="" fetchPriority="high" />
+        </picture>
+        <div className="studio-copy">
+          <p className="studio-kicker" lang="en" dir="ltr">IMAGE BOUTIQUE</p>
+          <h1>{isRtl ? "چاپ و صحافی" : "Print & bind"}</h1>
+          <p className="studio-info">{isRtl ? "کتاب، جزوه و پایان‌نامه" : "Books, handouts and theses"}</p>
+          <div className="studio-links">
+            <button type="button" onClick={onEnterServices}>
+              {isRtl ? "محاسبه هزینه چاپ" : "Get a quote"}<ArrowForward size={18} />
+            </button>
+            <a href="#/shop" onClick={() => onSelectCategory("all")}>
+              {isRtl ? "فروشگاه" : "Shop"}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="studio-services mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex items-center justify-between gap-3">
+          <h2>{isRtl ? "خدمات چاپ" : "Print services"}</h2>
+          <a href="#/services" className="inline-flex items-center gap-2 text-sm font-bold text-[var(--accent-pine)]">
+            {isRtl ? "همه خدمات" : "All services"}<ArrowForward size={18} />
+          </a>
+        </div>
+        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4">
+          {printChoices.map(choice => (
+            <a key={choice.id} href={`#/services/${choice.id}`} className="print-tile">
+              <span className="flex items-center justify-between gap-1">
+                {choice[lang]}<ArrowForward size={20} aria-hidden="true" />
+              </span>
+              <div style={{ backgroundImage: "url(./images/print-types.webp)", backgroundPosition: choice.position }} />
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* 2. Category index */}
+      <CategoryIndex t={t} lang={lang} counts={countByCategory} onSelectCategory={onSelectCategory} />
+
+      {/* 3. Bestsellers & new arrivals */}
+      <ProductRail id="favorites" title={t.favoritesTitle} subtitle={t.favoritesSubtitle} products={favorites} cardProps={cardProps} />
+      <ProductRail id="new-arrivals" tone="surface" title={t.newArrivals.title} subtitle={t.newArrivals.subtitle} products={newArrivals} cardProps={cardProps} columns={newArrivals.length === 3 ? 3 : 4} />
+
+      <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 sm:pt-8">
+        <div className="print-cover">
+          <div className="cover-copy">
+            <div aria-live="polite">
+              <p className="flex items-center gap-3 text-sm font-bold text-[#ffda80]">
+                <span className="h-px w-9 bg-current" />{activeSlide.eyebrow}
+              </p>
+              <h2>{activeSlide.title}</h2>
+              <p className="max-w-md text-sm leading-8 text-[#dfede8] lg:text-base">{activeSlide.desc}</p>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a href="#/shop" onClick={() => onSelectCategory(slideCategory)}
+                className="inline-flex items-center gap-2 rounded-full border border-white/50 px-4 py-3 text-sm font-semibold hover:bg-white/10">
+                {activeSlide.ctaPrimary}<ArrowForward size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <div className="cover-photo">
+            <img key={activeSlide.image} src={activeSlide.image} alt={activeSlide.title}
+              loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            {slides.length > 1 && (
+              <div className="absolute bottom-4 end-4 flex items-center gap-2 rounded-full bg-black/70 p-1 text-sm text-white">
+                <button type="button" onClick={() => setSlideIdx((safeSlideIdx + slides.length - 1) % slides.length)}
+                  aria-label={isRtl ? "تصویر قبلی" : "Previous slide"} className="rounded-full p-2.5 hover:bg-white/20">
+                  <PrevIcon size={18} />
+                </button>
+                <span dir="ltr">{formatNumber(safeSlideIdx + 1, lang)} / {formatNumber(slides.length, lang)}</span>
+                <button type="button" onClick={() => setSlideIdx((safeSlideIdx + 1) % slides.length)}
+                  aria-label={isRtl ? "تصویر بعدی" : "Next slide"} className="rounded-full p-2.5 hover:bg-white/20">
+                  <NextIcon size={18} />
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
 
       {/* 6B. Gift Coffrets, Digital Gift Card & Studio Gallery */}
       <BoutiqueExtras
